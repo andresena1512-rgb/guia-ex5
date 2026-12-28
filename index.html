@@ -1,0 +1,2510 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Guia EX5 EM-i</title>
+<style>
+:root{
+  --bg:#f5f5f7; --card:#ffffff; --txt:#1d1d1f; --sec:#6e6e73;
+  --line:#e8e8ed; --accent:#0071e3; --ok:#34c759; --warn:#ff9f0a; --red:#ff3b30;
+  --pill:#f5f5f7;
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --bg:#000000; --card:#1c1c1e; --txt:#f5f5f7; --sec:#98989d;
+    --line:#2c2c2e; --accent:#0a84ff; --pill:#2c2c2e;
+  }
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0; background:var(--bg); color:var(--txt);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",sans-serif;
+  font-size:17px; line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+header{
+  position:sticky; top:0; z-index:50;
+  background:var(--bg);
+  background:color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter:blur(20px) saturate(1.8);
+  -webkit-backdrop-filter:blur(20px) saturate(1.8);
+  border-bottom:.5px solid var(--line);
+  padding:calc(env(safe-area-inset-top) + 12px) 20px 12px;
+}
+.h-title{font-size:17px; font-weight:600; letter-spacing:-.2px; margin:0 0 10px; text-align:center;}
+#busca{
+  width:100%; padding:9px 14px; border-radius:10px; border:none;
+  background:var(--pill); color:var(--txt); font-size:16px; outline:none;
+  font-family:inherit;
+}
+#busca::placeholder{color:var(--sec);}
+main{max-width:680px; margin:0 auto; padding:8px 16px 40px;}
+
+/* Hero */
+.hero{padding:14px 0 8px;}
+.hero-car{position:relative; border-radius:20px; overflow:hidden; box-shadow:0 8px 30px rgba(0,0,0,.18);
+  background:linear-gradient(135deg,#0a1a30 0%,#123157 55%,#0a1a30 100%); min-height:210px;}
+.hero-car img{width:100%; display:block; aspect-ratio:16/11; object-fit:cover;}
+.hero-ov{
+  position:absolute; inset:0; display:flex; flex-direction:column; justify-content:flex-end;
+  padding:20px 18px;
+  background:linear-gradient(180deg, rgba(0,0,0,0) 35%, rgba(0,0,0,.65) 100%);
+}
+.hero-ov .kicker{font-size:11px; font-weight:700; letter-spacing:2.4px; text-transform:uppercase; color:rgba(255,255,255,.85); margin:0 0 4px;}
+.hero-ov h1{font-size:30px; font-weight:800; letter-spacing:1.5px; text-transform:uppercase; color:#fff; margin:0 0 2px; line-height:1.1;}
+.hero-ov .tag{font-size:15px; color:rgba(255,255,255,.9); margin:0;}
+.stats{display:flex; background:var(--card); border-radius:16px; margin:12px 0 10px; padding:15px 4px; box-shadow:0 1px 3px rgba(0,0,0,.05);}
+.stats>div{flex:1; text-align:center; border-right:.5px solid var(--line); padding:0 4px;}
+.stats>div:last-child{border-right:none;}
+.stats b{display:block; font-size:19px; font-weight:700; letter-spacing:-.3px;}
+.stats span{display:block; font-size:10.5px; color:var(--sec); letter-spacing:.4px; text-transform:uppercase; margin-top:2px; line-height:1.3;}
+.hero-sub{font-size:14.5px; color:var(--sec); margin:4px 4px 0; text-align:center;}
+
+/* Banner fotográfico de seção */
+figure.sbanner{position:relative; margin:0 0 14px; border-radius:16px; overflow:hidden;
+  background:linear-gradient(120deg,#0a1a30 0%,#1a3a63 60%,#0e2446 100%); min-height:56px;}
+figure.sbanner img{width:100%; display:block; aspect-ratio:16/7; object-fit:cover;}
+figure.sbanner::after{
+  content:""; position:absolute; inset:0;
+  background:linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(0,0,0,.55) 100%);
+}
+figure.sbanner figcaption{
+  position:absolute; left:15px; bottom:11px; z-index:1;
+  color:#fff; font-size:11px; font-weight:700; letter-spacing:2.2px; text-transform:uppercase;
+}
+
+/* Índice em cards */
+.toc{display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin:6px 0 30px;}
+.toc a{
+  position:relative; display:flex; flex-direction:column; gap:4px;
+  text-decoration:none; color:var(--txt);
+  background:var(--card); border-radius:14px; padding:13px 30px 13px 14px;
+  font-size:14.5px; font-weight:500; line-height:1.3;
+  box-shadow:0 1px 2px rgba(0,0,0,.04);
+}
+.toc .n{color:var(--accent); font-size:11px; font-weight:700; letter-spacing:1.2px;}
+.toc .chev{position:absolute; right:12px; top:12px; color:var(--sec); font-size:16px;}
+@media(min-width:560px){.toc{grid-template-columns:repeat(3,1fr);}}
+
+/* Seções */
+.sec-head{margin:44px 4px 12px;}
+.sec-head .num{font-size:12px; font-weight:600; letter-spacing:1.6px; text-transform:uppercase; color:var(--accent);}
+.sec-head h2{font-size:25px; font-weight:700; letter-spacing:-.5px; margin:2px 0 4px;}
+.sec-head p{font-size:15px; color:var(--sec); margin:0;}
+.sub-head{margin:24px 4px 8px; font-size:13px; font-weight:600; letter-spacing:1.2px; text-transform:uppercase; color:var(--sec);}
+
+/* Cards de disclosure */
+.grupo{background:var(--card); border-radius:16px; overflow:hidden; margin-bottom:14px;}
+details{border-bottom:.5px solid var(--line);}
+details:last-child{border-bottom:none;}
+summary{
+  list-style:none; cursor:pointer;
+  padding:15px 18px; font-size:16.5px; font-weight:500;
+  display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+}
+summary::-webkit-details-marker{display:none;}
+summary::after{
+  content:""; margin-left:auto; flex:none;
+  width:8px; height:8px; border-right:1.8px solid var(--sec); border-bottom:1.8px solid var(--sec);
+  transform:rotate(45deg); transition:transform .25s; margin-top:-3px;
+}
+details[open]>summary::after{transform:rotate(-135deg); margin-top:4px;}
+details[open]>summary{font-weight:600;}
+.body{padding:0 18px 18px; font-size:15.5px; color:var(--txt);}
+.body>p:first-child{margin-top:2px;}
+
+/* Passo a passo */
+.passos{margin:10px 0 4px; padding:0; counter-reset:p;}
+.passos li{
+  list-style:none; counter-increment:p; position:relative;
+  padding:0 0 14px 40px; margin:0;
+}
+.passos li:last-child{padding-bottom:2px;}
+.passos li::before{
+  content:counter(p); position:absolute; left:0; top:-1px;
+  width:25px; height:25px; border-radius:50%;
+  background:var(--accent); color:#fff;
+  font-weight:600; font-size:13.5px;
+  display:flex; align-items:center; justify-content:center;
+}
+.passos li::after{
+  content:""; position:absolute; left:12px; top:27px; bottom:3px;
+  width:1px; background:var(--line);
+}
+.passos li:last-child::after{display:none;}
+.passos b{font-weight:600;}
+
+/* Caminho de menu (breadcrumb) */
+.cam{
+  display:block; background:var(--pill); border-radius:10px;
+  padding:9px 13px; margin:10px 0; font-size:13.5px; color:var(--sec);
+  line-height:1.45;
+}
+.cam b{color:var(--txt); font-weight:600;}
+.cam .s{color:var(--accent); margin:0 3px; font-weight:600;}
+
+/* Notas e avisos */
+.nota{font-size:14px; color:var(--sec); margin:10px 0 2px;}
+.aviso{
+  display:flex; gap:10px; align-items:flex-start;
+  background:var(--pill); border-radius:12px; padding:12px 14px; margin:12px 0;
+  font-size:14.5px;
+}
+.aviso .i{flex:none; font-weight:700; width:20px; height:20px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center; font-size:12px; color:#fff; margin-top:1px;}
+.aviso.w .i{background:var(--warn);}
+.aviso.d .i{background:var(--red);}
+.aviso.g .i{background:var(--ok);}
+
+ul.pts{margin:8px 0 4px; padding-left:20px;}
+ul.pts li{margin:5px 0;}
+table{width:100%; border-collapse:collapse; margin:10px 0 4px; font-size:14.5px;}
+td,th{padding:9px 4px; border-bottom:.5px solid var(--line); text-align:left; vertical-align:top;}
+tr:last-child td{border-bottom:none;}
+th{font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:.6px; color:var(--sec);}
+td:first-child{color:var(--sec); width:38%;}
+td b{color:var(--txt);}
+.led{display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:8px; vertical-align:-1px;}
+footer{
+  text-align:center; color:var(--sec); font-size:13px;
+  padding:34px 24px calc(env(safe-area-inset-bottom) + 40px); line-height:1.6;
+}
+.hide{display:none !important;}
+.tag{display:inline-block; font-size:11px; font-weight:600; letter-spacing:.6px;
+  border-radius:6px; padding:2px 8px; margin-left:6px; vertical-align:1px;
+  background:rgba(52,199,89,.15); color:var(--ok);}
+
+/* Ícones SVG (redesenho dos símbolos padronizados) */
+.cico{width:21px;height:21px;flex:none;color:var(--accent);fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.tico{width:18px;height:18px;vertical-align:-4px;margin-right:7px;color:var(--accent);fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.icongrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:10px 0 2px;}
+.icongrid .it{display:flex;gap:10px;align-items:flex-start;background:var(--pill);border-radius:12px;padding:10px 11px;}
+.icongrid svg{width:26px;height:26px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-top:1px;}
+.icongrid b{display:block;font-size:13px;line-height:1.25;}
+.icongrid span{font-size:11.5px;color:var(--sec);line-height:1.35;display:block;margin-top:1px;}
+.c-red{color:#ff3b30;} .c-amber{color:#ff9f0a;} .c-green{color:#34c759;} .c-blue{color:var(--accent);}
+
+/* ===== Referências ao manual do proprietário (abrem o PDF na página) ===== */
+.mrefs{margin:12px 0 0; display:flex; flex-wrap:wrap; gap:8px;}
+a.mref{display:inline-flex; align-items:center; gap:6px;
+  background:var(--pill); border-radius:9px; padding:6px 12px;
+  font-size:12.5px; font-weight:600; color:var(--accent);
+  text-decoration:none; line-height:1.35;}
+a.mref::before{content:"\1F4D6"; font-size:13px;}
+a.mref em{font-style:normal; font-weight:500; color:var(--sec);}
+
+/* ===== Selo e cartão de vídeo ===== */
+.vbadge{
+  display:inline-flex; align-items:center; gap:4px;
+  font-size:10.5px; font-weight:700; letter-spacing:.5px;
+  border-radius:20px; padding:3px 9px 3px 7px;
+  background:rgba(0,113,227,.12); color:var(--accent);
+}
+.vbadge::before{content:"▶"; font-size:8px;}
+a.vlink{
+  display:flex; align-items:center; gap:12px;
+  background:var(--pill); border-radius:14px; padding:12px 14px;
+  margin:14px 0 2px; text-decoration:none; color:var(--txt);
+}
+a.vlink .play{
+  flex:none; width:36px; height:36px; border-radius:50%;
+  background:var(--accent); color:#fff;
+  display:flex; align-items:center; justify-content:center;
+  font-size:13px; padding-left:3px;
+}
+a.vlink .tt{font-size:14px; font-weight:600; line-height:1.3;}
+a.vlink .st{font-size:12px; color:var(--sec); margin-top:1px;}
+a.vlink .go{margin-left:auto; color:var(--sec); font-size:18px; flex:none;}
+
+/* ===== Comandos de voz ===== */
+.contador{
+  display:inline-block; margin-top:10px; background:var(--card);
+  border-radius:20px; padding:7px 16px; font-size:13.5px; font-weight:600;
+  box-shadow:0 1px 3px rgba(0,0,0,.06);
+}
+.contador b{color:var(--accent); font-size:15px;}
+.intro{background:var(--card); border-radius:16px; padding:16px 18px; margin:12px 0 6px; font-size:14.5px; color:var(--sec);}
+.intro b{color:var(--txt);}
+.legenda{display:flex; gap:14px; margin:12px 4px 4px; font-size:12.5px; color:var(--sec); flex-wrap:wrap;}
+.legenda span{display:flex; align-items:center; gap:5px;}
+.dot{width:8px; height:8px; border-radius:50%;}
+.dot.o{background:var(--ok);} .dot.r{background:var(--warn);}
+.badge{font-size:10.5px; font-weight:700; letter-spacing:.5px; border-radius:5px; padding:2px 6px; vertical-align:1px;}
+.badge.o{background:rgba(52,199,89,.15); color:var(--ok);}
+.badge.r{background:rgba(255,159,10,.15); color:var(--warn);}
+summary .qtd{font-size:12px; color:var(--sec); font-weight:500;}
+.cmds{margin:6px 0 2px; padding:0;}
+.cmds li{
+  list-style:none; margin:0; padding:9px 0 9px 30px; position:relative;
+  border-bottom:.5px solid var(--line); font-size:15.5px;
+}
+.cmds li:last-child{border-bottom:none;}
+.cmds li::before{
+  content:"“"; position:absolute; left:4px; top:4px;
+  font-size:22px; font-weight:700; color:var(--accent); font-family:Georgia,serif;
+}
+.cmds li i{color:var(--sec); font-style:normal; font-size:13.5px; display:block; margin-top:1px;}
+</style>
+</head>
+<body>
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><defs>
+<symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="8" r="4.2"/><circle cx="8" cy="8" r="1.4"/><path d="M11.2 11.2 20 20M16.5 16.5l2.2-2.2M13.8 13.8l2-2"/></symbol>
+<symbol id="i-ready" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="10" rx="3"/><path d="M6.5 14v-4h1.8a1.3 1.3 0 0 1 0 2.6H6.5m1.8 0L9.8 14M11.3 10v4m0-4h2.2m-2.2 2h1.8m-1.8 2h2.2M15.6 14l1.7-4 1.7 4m-2.9-1.2h2.4"/></symbol>
+<symbol id="i-epb" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.2"/><path d="M12 4a8 8 0 0 1 6.9 4M12 4a8 8 0 0 0-6.9 4M5.1 16A8 8 0 0 0 12 20a8 8 0 0 0 6.9-4" stroke-dasharray="2.4 2.2"/><path d="M10.4 15.2V8.8h2a1.9 1.9 0 0 1 0 3.8h-2"/></symbol>
+<symbol id="i-autohold" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.2"/><circle cx="12" cy="12" r="9" stroke-dasharray="3 2.4"/><path d="M9.6 15.2 12 8.8l2.4 6.4m-3.9-2h3"/></symbol>
+<symbol id="i-abs" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5.6"/><path d="M3.2 7a10 10 0 0 0 0 10M20.8 7a10 10 0 0 1 0 10"/><text x="12" y="14.6" text-anchor="middle" font-size="6.4" font-weight="700" fill="currentColor" stroke="none" font-family="-apple-system,sans-serif">ABS</text></symbol>
+<symbol id="i-airbag" viewBox="0 0 24 24"><circle cx="15.5" cy="13.5" r="5"/><path d="M6.5 4.5c-1.5 4 -1.5 11 0 15M9.5 6.5a3 2.4 0 1 1 0 .1zM9.5 11v5.5"/></symbol>
+<symbol id="i-tpms" viewBox="0 0 24 24"><path d="M5.5 5.5a9.2 9.2 0 0 0 0 13M18.5 5.5a9.2 9.2 0 0 1 0 13M5.5 18.5h13"/><path d="M12 8v5.2m0 2.6v.4"/></symbol>
+<symbol id="i-eps" viewBox="0 0 24 24"><circle cx="10.5" cy="12" r="7"/><circle cx="10.5" cy="12" r="2"/><path d="M3.6 11h4.6M12.8 11h4.6M10.5 14v4.6M20.8 7.5v5.4m0 2.6v.4"/></symbol>
+<symbol id="i-batt12" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="10" rx="1.6"/><path d="M7 8V6m10 2V6M6.4 12.6h3.4M15 12.6h3.4m-1.7-1.7v3.4"/></symbol>
+<symbol id="i-turtle" viewBox="0 0 24 24"><path d="M6 13a6 4.6 0 0 1 12 0zM6 13h12M4.5 13H6m12 0h1.5M8 17l-1 2m9-2 1 2M17.5 10.5c1.6-.4 2.6.2 2.9 1.2"/></symbol>
+<symbol id="i-fog" viewBox="0 0 24 24"><path d="M9 6a6.5 6.5 0 0 0 0 12M12.5 6c3 0 5 2.7 5 6s-2 6-5 6"/><path d="M3.5 9h4M3.5 12h4M3.5 15h4" transform="translate(13 0)"/></symbol>
+<symbol id="i-highbeam" viewBox="0 0 24 24"><path d="M13 6c4 0 7 2.7 7 6s-3 6-7 6c-2 0-3.5-1-3.5-6S11 6 13 6z"/><path d="M3 8h5M3 12h5M3 16h5"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5M6 10v9h12v-9"/></symbol>
+<symbol id="i-fan" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.8"/><path d="M12 10.2C12 6 10 4.5 8 5.2s-1.6 4 1.4 5.6M13.8 12c4.2 0 5.7-2 5-4s-4-1.6-5.6 1.4M12 13.8c0 4.2 2 5.7 4 5s1.6-4-1.4-5.6M10.2 12c-4.2 0-5.7 2-5 4s4 1.6 5.6-1.4"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3.5v2.6M12 17.9v2.6M3.5 12h2.6M17.9 12h2.6M6 6l1.9 1.9M16.1 16.1 18 18M18 6l-1.9 1.9M7.9 16.1 6 18"/></symbol>
+<symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4.5 15.5a8 8 0 1 1 15 0"/><path d="M12 13.5 16 9"/><circle cx="12" cy="14" r="1.3"/></symbol>
+<symbol id="i-cam" viewBox="0 0 24 24"><rect x="3.5" y="7" width="17" height="12" rx="2.4"/><path d="M8.5 7 10 4.5h4L15.5 7"/><circle cx="12" cy="13" r="3.4"/></symbol>
+<symbol id="i-fuel" viewBox="0 0 24 24"><rect x="4.5" y="4" width="9" height="16" rx="1.6"/><path d="M4.5 9.5h9M16 8l2.5 2.5V17a1.6 1.6 0 0 1-3.2 0v-3.5h-1.8"/></symbol>
+<symbol id="i-seat" viewBox="0 0 24 24"><path d="M8 4.5c-1.6 0-2 1.4-1.7 3l1.2 6.5c.2 1.2 1 2 2.3 2H15M8.5 19.5H15a2.5 2.5 0 0 0 0-5"/><path d="M7 19.5a1.6 1.6 0 1 0 .1 0z"/></symbol>
+<symbol id="i-wheel" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.4"/><path d="M4.2 11h5.4M14.4 11h5.4M12 14.4v5.4"/></symbol>
+<symbol id="i-cruise" viewBox="0 0 24 24"><path d="M5 15.5a7.6 7.6 0 1 1 14 0"/><path d="M12 13.8 15.5 10"/><path d="M4 19.5h4l2 2h4l2-2h4" transform="translate(0 -1)"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.5 19 6v6c0 4.4-3 7.4-7 8.5C8 19.4 5 16.4 5 12V6z"/><path d="m8.8 12 2.2 2.2 4.4-4.4"/></symbol>
+<symbol id="i-nav" viewBox="0 0 24 24"><path d="M12 3.5 19.5 20 12 16 4.5 20z"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.5A8 8 0 1 1 9.5 4.5a6.5 6.5 0 0 0 10 10z"/></symbol>
+<symbol id="i-tent" viewBox="0 0 24 24"><path d="M12 4.5 3 19.5h18zM12 4.5 12 8M12 19.5l-3.5-7M12 19.5l3.5-7"/></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><rect x="9.2" y="3.5" width="5.6" height="10" rx="2.8"/><path d="M6 11.5a6 6 0 0 0 12 0M12 17.5v3M9 20.5h6"/></symbol>
+<symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 3.5V8m6-4.5V8M7 8h10v3a5 5 0 0 1-10 0zM12 16v4.5"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3 5.5 13.5H11L9.5 21 18 10.5h-5.5z"/></symbol>
+<symbol id="i-tire" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.6"/><path d="M12 4v4.4M12 15.6V20M4 12h4.4M15.6 12H20"/></symbol>
+<symbol id="i-sos" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><text x="12" y="14.8" text-anchor="middle" font-size="6.8" font-weight="700" fill="currentColor" stroke="none" font-family="-apple-system,sans-serif">SOS</text></symbol>
+<symbol id="i-bt" viewBox="0 0 24 24"><path d="M7 8.5 17 16l-5 4V4l5 4L7 15.5"/></symbol>
+<symbol id="i-wifi" viewBox="0 0 24 24"><path d="M3.5 9.5a12.5 12.5 0 0 1 17 0M6.5 12.8a8 8 0 0 1 11 0M9.5 16a4 4 0 0 1 5 0"/><circle cx="12" cy="18.7" r="1.2" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="3.5" width="10" height="17" rx="2.4"/><path d="M10.5 17.8h3"/></symbol>
+<symbol id="i-ota" viewBox="0 0 24 24"><path d="M6.5 13.5a5.5 5.5 0 0 1 .8-8.6 5.8 5.8 0 0 1 9.4 2.6A4.4 4.4 0 0 1 17 16"/><path d="M12 10v9m0 0-3-3m3 3 3-3"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2.4M12 18.6V21M3 12h2.4M18.6 12H21M5.6 5.6l1.7 1.7M16.7 16.7l1.7 1.7M18.4 5.6l-1.7 1.7M7.3 16.7l-1.7 1.7"/></symbol>
+<symbol id="i-speaker" viewBox="0 0 24 24"><path d="M4.5 9.5v5H8l5 4v-13l-5 4zM16 9.5a4 4 0 0 1 0 5M18.5 7a8 8 0 0 1 0 10"/></symbol>
+<symbol id="i-defrost" viewBox="0 0 24 24"><path d="M6 5c4-2 8-2 12 0 1.6.8 2 3 1 6s-2.6 6-5 7c-3 1.2-7 1.2-9 0-2.4-1-3.5-4-3-7 .3-2.4 1.4-5 4-6z" transform="scale(.92) translate(1 1)"/><path d="M9 8c-1 2 1 3 0 5m3.5-5c-1 2 1 3 0 5m3.5-5c-1 2 1 3 0 5"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></symbol>
+</defs></svg>
+
+<header>
+  <p class="h-title">Guia EX5 EM-i</p>
+  <input id="busca" type="search" placeholder="Buscar no guia">
+</header>
+
+<main>
+
+<div class="hero">
+  <div class="hero-car">
+    <img src="https://www.datocms-assets.com/185491/1766542521-banner.jpg?auto=format&w=1200" alt="" loading="eager" onerror="this.style.display='none'">
+    <div class="hero-ov">
+      <p class="kicker">Guia do proprietário · não oficial</p>
+      <h1>Geely EX5 EM-i</h1>
+      <p class="tag">Tudo o que o carro faz. Passo a passo.</p>
+    </div>
+  </div>
+  <div class="stats">
+    <div><b>1.245 km</b><span>Autonomia combinada</span></div>
+    <div><b>105 km</b><span>Autonomia elétrica</span></div>
+    <div><b>262 cv</b><span>Potência combinada</span></div>
+  </div>
+  <p class="hero-sub">Toque em qualquer item para abrir a explicação. Cartões com o selo <span class="vbadge">vídeo</span> têm vídeo oficial da Geely. Os selos <b>📖 Manual · p. N</b> abrem o PDF do manual do proprietário direto na página citada.</p>
+<a class="vlink" id="manualLink" href="#" target="_blank" rel="noopener" style="margin:12px 0 0">
+<span class="play" style="background:var(--txt);color:var(--card);padding-left:0">📖</span><span><span class="tt">Manual do proprietário — PDF oficial</span><br><span class="st">Abre online, direto do site da Geely · edição dez/2025 · 278 páginas</span></span><span class="go">›</span></a>
+</div>
+
+<nav class="toc" id="toc">
+  <a href="#s1"><span class="n">01</span>Entrar, travar e chaves<span class="chev">›</span></a>
+  <a href="#s2"><span class="n">02</span>Ligar, desligar e energia<span class="chev">›</span></a>
+  <a href="#s3"><span class="n">03</span>Dirigir e economizar<span class="chev">›</span></a>
+  <a href="#s4"><span class="n">04</span>Volante, bancos e ADAS<span class="chev">›</span></a>
+  <a href="#s5"><span class="n">05</span>Multimídia — mapa da tela<span class="chev">›</span></a>
+  <a href="#s6"><span class="n">06</span>Multimídia — ajustes rápidos<span class="chev">›</span></a>
+  <a href="#s7"><span class="n">07</span>Multimídia — personalização<span class="chev">›</span></a>
+  <a href="#s8"><span class="n">08</span>Computador de bordo<span class="chev">›</span></a>
+  <a href="#s9"><span class="n">09</span>Câmera 360°, GPS e apps<span class="chev">›</span></a>
+  <a href="#s10"><span class="n">10</span>Repouso e acampamento<span class="chev">›</span></a>
+  <a href="#s11"><span class="n">11</span>Celular, som e conectividade<span class="chev">›</span></a>
+  <a href="#s12"><span class="n">12</span>Comandos de voz "Olá, Geely"<span class="chev">›</span></a>
+  <a href="#s13"><span class="n">13</span>Ar-condicionado<span class="chev">›</span></a>
+  <a href="#s14"><span class="n">14</span>Recarga elétrica<span class="chev">›</span></a>
+  <a href="#s15"><span class="n">15</span>Abastecer gasolina<span class="chev">›</span></a>
+  <a href="#s16"><span class="n">16</span>Emergências e estepe<span class="chev">›</span></a>
+  <a href="#s17m"><span class="n">17</span>Manutenção e cuidados<span class="chev">›</span></a>
+  <a href="#s17"><span class="n">18</span>Testes de segurança<span class="chev">›</span></a>
+  <a href="#s18"><span class="n">19</span>Ficha rápida<span class="chev">›</span></a>
+</nav>
+
+<!-- ========== 01 ========== -->
+<section class="mod" id="s1">
+<div class="sec-head"><span class="num">Seção 01</span><h2>Entrar, travar e chaves</h2></div>
+<figure class="sbanner"><img src="https://www.datocms-assets.com/185491/1766543669-exterior-striking-presence.jpg?auto=format&w=900" alt="" loading="lazy" onerror="this.style.display='none'"><figcaption>Exterior</figcaption></figure>
+<div class="grupo">
+
+<details><summary><svg class="cico"><use href="#i-key"/></svg>Destravar e travar com a chave</summary><div class="body">
+<ol class="passos">
+<li><b>Destravar:</b> toque no botão de destravamento. As quatro portas abrem e as setas piscam duas vezes.</li>
+<li><b>Travar:</b> com tudo fechado, toque no botão de travar/localizar.</li>
+<li><b>Porta-malas:</b> toque breve destrava; <b>segurar</b> abre automaticamente.</li>
+</ol>
+
+<p class="mrefs"><a class="mref" data-p="39">Manual&nbsp;·&nbsp;p.&nbsp;39<em> · Bloqueio e desbloqueio de chave</em></a></p>
+</div></details>
+
+<details><summary>Encontrar o carro no estacionamento<span class="vbadge">vídeo</span></summary><div class="body">
+<ol class="passos">
+<li>Aperte o botão de travar/localizar <b>duas vezes consecutivas</b>.</li>
+<li>O carro emite sinais sonoros e luminosos.</li>
+</ol>
+<p><b>Escolher como o carro responde:</b></p>
+<ol class="passos">
+<li>Abra <b>Configurações do veículo › Controles › Modo de busca do veículo</b>.</li>
+<li>Selecione: <b>buzinar e piscar</b>, <b>apenas buzinar</b> ou <b>apenas piscar as luzes</b>.</li>
+</ol>
+<p class="nota">Útil em estacionamentos amplos ou com baixa visibilidade.</p>
+<a class="vlink" href="https://www.youtube.com/watch?v=TLuPgoGhtCI" target="_blank" rel="noopener">
+<span class="play">▶</span><span><span class="tt">Busca do Veículo</span><br><span class="st">Vídeo oficial Geely Brasil · nº 13</span></span><span class="go">›</span></a>
+
+<p class="mrefs"><a class="mref" data-p="39">Manual&nbsp;·&nbsp;p.&nbsp;39<em> · Busca do veículo</em></a></p>
+</div></details>
+
+<details><summary>Entrada e travamento sem chave</summary><div class="body">
+<p>Com a chave no bolso ou na bolsa:</p>
+<ol class="passos">
+<li><b>Abrir:</b> aperte o botão na maçaneta do motorista e puxe a porta.</li>
+<li><b>Travar:</b> feche tudo e aperte o mesmo botão na maçaneta.</li>
+</ol>
+<p><b>Travar sozinho ao se afastar:</b></p>
+<ol class="passos">
+<li>Abra <b>Configurações do veículo › Controle do veículo › Portas e janelas</b>.</li>
+<li>Ative <b>Travamento ao sair</b>.</li>
+<li>No mesmo menu, escolha se o destravamento abre <b>todas as portas</b> ou <b>só a do motorista</b>.</li>
+</ol>
+<div class="aviso w"><span class="i">!</span><span>Postos de recarga, grandes estacionamentos e celular/fones colados na chave podem interferir. Falhou? Espere 1 segundo e tente de novo.</span></div>
+
+<p class="mrefs"><a class="mref" data-p="41">Manual&nbsp;·&nbsp;p.&nbsp;41<em> · Bloqueio/desbloqueio sem chave</em></a><a class="mref" data-p="44">Manual&nbsp;·&nbsp;p.&nbsp;44<em> · Travamento automático</em></a></p>
+</div></details>
+
+<details><summary>Chave não detectada ou pilha fraca</summary><div class="body">
+<ol class="passos">
+<li>Coloque o câmbio em <b>P</b>.</li>
+<li>Apoie a chave sobre a <b>marcação no console central</b> (caixa do apoio de braço).</li>
+<li>Pise no freio e engate <b>D</b> ou <b>R</b>. O carro liga normalmente.</li>
+</ol>
+<p class="nota">Pilha da chave: <b>CR2032 (3 V)</b>. Abra a tampa traseira com uma chave de fenda fina; o polo + fica voltado para a tampa.</p>
+
+<p class="mrefs"><a class="mref" data-p="49">Manual&nbsp;·&nbsp;p.&nbsp;49<em> · Partida com chave sem pilha</em></a><a class="mref" data-p="221">Manual&nbsp;·&nbsp;p.&nbsp;221<em> · Troca da pilha da chave</em></a></p>
+</div></details>
+
+<details><summary>Porta-malas — abrir, fechar e ajustar altura</summary><div class="body">
+<ul class="pts">
+<li><b>Por fora:</b> botão na tampa traseira (carro destravado ou chave por perto).</li>
+<li><b>Pela chave:</b> segure o botão do porta-malas.</li>
+<li><b>Pela tela:</b> deslize a tela para baixo e toque no botão do porta-malas.</li>
+</ul>
+<p><b>Definir a altura de abertura:</b></p>
+<ol class="passos">
+<li>Com o porta-malas abrindo, toque rápido no botão de fechar (na tampa) para pausar na altura desejada.</li>
+<li><b>Segure</b> o botão de fechar até ouvir dois bipes. Pronto: essa vira a altura padrão.</li>
+</ol>
+<span class="cam">Ou pela tela: <b>Configurações do veículo</b><span class="s">›</span><b>Controle do veículo</b><span class="s">›</span><b>Expandir</b><span class="s">›</span><b>Altura de abertura do porta-malas</b></span>
+
+<p class="mrefs"><a class="mref" data-p="47">Manual&nbsp;·&nbsp;p.&nbsp;47<em> · Abertura e fechamento do porta-malas</em></a></p>
+</div></details>
+
+<details><summary>Crianças a bordo</summary><div class="body">
+<ul class="pts">
+<li><b>Trava infantil:</b> interruptor na borda das portas traseiras — deslize na direção da seta. A porta passa a abrir só por fora.</li>
+<li><b>Detecção de vida:</b> após travar, se o carro detectar criança ou pet dentro, dispara alerta (pisca, buzina e notificação) e pode abrir os vidros se estiver muito quente.</li>
+</ul>
+<span class="cam">Ativar: <b>Configurações do veículo</b><span class="s">›</span><b>Assistência à condução</b><span class="s">›</span><b>Lembretes inteligentes</b></span>
+
+<p class="mrefs"><a class="mref" data-p="37">Manual&nbsp;·&nbsp;p.&nbsp;37<em> · Travas de segurança para crianças</em></a><a class="mref" data-p="46">Manual&nbsp;·&nbsp;p.&nbsp;46<em> · Detecção de presença de vida</em></a></p>
+</div></details>
+
+<details><summary>Cadeirinha infantil e ISOFIX</summary><div class="body">
+<ol class="passos">
+<li>Prefira instalar a cadeirinha no <b>banco traseiro</b> — é a posição mais segura.</li>
+<li>Cadeirinha <b>de costas para o movimento</b> no banco do passageiro dianteiro? <b>Desative o airbag do passageiro antes</b> (e reative ao retirar).</li>
+<li>Com ISOFIX: baixe o apoio de cabeça, localize os <b>dois pontos de fixação inferiores</b>, encaixe os conectores até o clique e fixe a <b>cinta superior (top tether)</b> quando a cadeirinha exigir.</li>
+<li>Verifique no manual da cadeirinha a compatibilidade com o veículo e faça o teste de firmeza antes de cada viagem.</li>
+</ol>
+<div class="aviso d"><span class="i">!</span><span>Nunca use cadeirinha voltada para trás com o airbag do passageiro <b>ativo</b> — em caso de disparo, o risco de lesão grave é alto.</span></div>
+<p class="mrefs"><a class="mref" data-p="27">Manual&nbsp;·&nbsp;p.&nbsp;27<em> · Seleção do sistema de retenção</em></a><a class="mref" data-p="31">Manual&nbsp;·&nbsp;p.&nbsp;31<em> · Instalação (ISOFIX e top tether)</em></a></p>
+</div></details>
+
+<details><summary>Alarme antifurto — como funciona</summary><div class="body">
+<ul class="pts">
+<li>O alarme <b>arma sozinho 30 segundos</b> depois que você trava o carro.</li>
+<li>Em vigilância, dispara (som + luzes) se portas, capô ou porta-malas forem abertos <b>sem autorização</b>.</li>
+<li>Para silenciar um alarme disparado: <b>destrave com a chave válida</b> ou ligue o veículo com a chave dentro.</li>
+</ul>
+<p class="mrefs"><a class="mref" data-p="49">Manual&nbsp;·&nbsp;p.&nbsp;49<em> · Sistema antifurto</em></a></p>
+</div></details>
+
+</div>
+</section>
+
+<!-- ========== 02 ========== -->
+<section class="mod" id="s2">
+<div class="sec-head"><span class="num">Seção 02</span><h2>Ligar, desligar e estados de energia</h2></div>
+<div class="grupo">
+
+<details><summary>Os três estados: ACC, READY e OFF<span class="vbadge">vídeo</span></summary><div class="body">
+<table>
+<tr><td><b>ACC</b></td><td>Ao entrar com a chave inteligente, o carro já acorda neste modo: conforto e entretenimento (tela, som, ar) disponíveis, <b>sem</b> estar pronto para rodar.</td></tr>
+<tr><td><b>READY</b></td><td>Sistema híbrido ativo — o carro está pronto para deslocamento.</td></tr>
+<tr><td><b>OFF</b></td><td>Ao desligar, os sistemas se apagam <b>gradualmente</b>.</td></tr>
+</table>
+<a class="vlink" href="https://www.youtube.com/watch?v=KDNORHoJeNU" target="_blank" rel="noopener">
+<span class="play">▶</span><span><span class="tt">Modo de Energia</span><br><span class="st">Vídeo oficial Geely Brasil · nº 9</span></span><span class="go">›</span></a>
+
+<p class="mrefs"><a class="mref" data-p="113">Manual&nbsp;·&nbsp;p.&nbsp;113<em> · Modo de energia</em></a></p>
+</div></details>
+
+<details><summary><svg class="cico"><use href="#i-ready"/></svg>Ligar o carro — não há botão de partida<span class="vbadge">vídeo</span></summary><div class="body">
+<ol class="passos">
+<li>Entre com uma <b>chave inteligente válida</b> dentro do veículo.</li>
+<li>Confira: câmbio em <b>P</b> ou <b>N</b>.</li>
+<li>Pressione o <b>pedal do freio</b>.</li>
+<li>Selecione <b>D</b> (frente) ou <b>R</b> (ré).</li>
+<li>O carro entra automaticamente no estado <b>READY</b>. Pode dirigir.</li>
+</ol>
+<div class="aviso g"><span class="i">✓</span><span>Antes de iniciar a condução, ajuste <b>bancos, volante e espelhos</b> (Seção 04). Desligou pela tela? Com a chave dentro, basta pisar no freio para religar.</span></div>
+<a class="vlink" href="https://www.youtube.com/watch?v=KDNORHoJeNU" target="_blank" rel="noopener">
+<span class="play">▶</span><span><span class="tt">Modo de Energia — partida e READY</span><br><span class="st">Vídeo oficial Geely Brasil · nº 9</span></span><span class="go">›</span></a>
+
+<p class="mrefs"><a class="mref" data-p="114">Manual&nbsp;·&nbsp;p.&nbsp;114<em> · Partida do sistema híbrido</em></a></p>
+</div></details>
+
+<details><summary>Desligar o carro<span class="vbadge">vídeo</span></summary><div class="body">
+<ol class="passos">
+<li>Confirme que o carro está <b>totalmente parado</b> e aperte o botão <b>P</b> (o freio de estacionamento ativa junto).</li>
+<li>Deslize a tela <b>de cima para baixo</b> (menu rápido) e toque em <b>Desligamento do carro</b>.</li>
+<li>Confirme. Ou simplesmente <b>abra a porta e saia</b> — o carro desliga sozinho.</li>
+</ol>
+<span class="cam">Caminho alternativo: <b>Configurações do veículo</b><span class="s">›</span><b>Controles</b><span class="s">›</span>role para cima<span class="s">›</span><b>Desligamento do veículo</b></span>
+<a class="vlink" href="https://www.youtube.com/watch?v=KDNORHoJeNU" target="_blank" rel="noopener">
+<span class="play">▶</span><span><span class="tt">Modo de Energia — desligamento</span><br><span class="st">Vídeo oficial Geely Brasil · nº 9</span></span><span class="go">›</span></a>
+
+<p class="mrefs"><a class="mref" data-p="114">Manual&nbsp;·&nbsp;p.&nbsp;114<em> · Modos de ligar e desligar</em></a></p>
+</div></details>
+
+<details><summary>Marchas e botão P</summary><div class="body">
+<ul class="pts">
+<li>Alavanca atrás do volante: <b>para cima = R</b> · <b>para baixo = D</b> · toque curto = <b>N</b>.</li>
+<li><b>Botão P</b> na ponta da alavanca: estacionar (só com o carro parado).</li>
+<li>Sempre engate a marcha <b>antes</b> de acelerar.</li>
+</ul>
+<div class="aviso d"><span class="i">!</span><span>Nunca aperte P nem retire a chave em movimento. Exceção: <b>segurar P</b> aciona a frenagem de emergência — use apenas em emergência real.</span></div>
+
+<p class="mrefs"><a class="mref" data-p="116">Manual&nbsp;·&nbsp;p.&nbsp;116<em> · Informações da marcha</em></a></p>
+</div></details>
+
+<details><summary><svg class="cico"><use href="#i-autohold"/></svg>Auto Hold e freio eletrônico (EPB)</summary><div class="body">
+<ul class="pts">
+<li><b>EPB:</b> ativa ao apertar P e libera sozinho ao engatar D/R com o carro ligado.</li>
+<li><b>Auto Hold:</b> em paradas (semáforo, rampa), solte o pé do freio que o carro segura sozinho. Acelere para sair.</li>
+</ul>
+<ol class="passos">
+<li>Abra <b>Configurações do veículo › Condução › Assistência de cenário de condução</b>.</li>
+<li>Ative <b>Auto Hold</b> (e, se quiser, o <b>Estacionamento confortável</b>, que suaviza a "cabeçada" ao parar).</li>
+</ol>
+
+<p class="mrefs"><a class="mref" data-p="121">Manual&nbsp;·&nbsp;p.&nbsp;121<em> · Freio de estacionamento eletrônico</em></a></p>
+</div></details>
+
+<details><summary><svg class="cico"><use href="#i-ready"/></svg>Luzes do painel — glossário visual</summary><div class="body">
+<p>Redesenho fiel dos símbolos padronizados (norma ISO 2575) que aparecem no painel. A cor indica a gravidade: <b class="c-green">verde</b> = sistema ativo · <b class="c-amber">âmbar</b> = atenção · <b class="c-red">vermelho</b> = pare e verifique.</p>
+<div class="icongrid">
+<div class="it"><svg class="c-green"><use href="#i-ready"/></svg><div><b>READY</b><span>Sistema híbrido pronto — pode dirigir.</span></div></div>
+<div class="it"><svg class="c-red"><use href="#i-epb"/></svg><div><b>Freio de estacionamento (EPB)</b><span>Aceso = EPB acionado. Piscando = falha; verifique.</span></div></div>
+<div class="it"><svg class="c-green"><use href="#i-autohold"/></svg><div><b>Auto Hold ativo</b><span>O carro segura o freio sozinho nas paradas.</span></div></div>
+<div class="it"><svg class="c-amber"><use href="#i-abs"/></svg><div><b>ABS</b><span>Aceso em movimento = falha no antibloqueio. O freio comum segue funcionando.</span></div></div>
+<div class="it"><svg class="c-red"><use href="#i-airbag"/></svg><div><b>Airbag</b><span>Aceso após a partida = falha no sistema de retenção. Procure a concessionária.</span></div></div>
+<div class="it"><svg class="c-amber"><use href="#i-tpms"/></svg><div><b>Pressão dos pneus (TPMS)</b><span>Pneu com pressão baixa — confira na tela qual roda.</span></div></div>
+<div class="it"><svg class="c-amber"><use href="#i-eps"/></svg><div><b>Direção assistida (EPS)</b><span>Falha na assistência elétrica — a direção pode pesar.</span></div></div>
+<div class="it"><svg class="c-red"><use href="#i-batt12"/></svg><div><b>Bateria 12 V</b><span>Falha de carga do sistema de baixa tensão.</span></div></div>
+<div class="it"><svg class="c-amber"><use href="#i-turtle"/></svg><div><b>Potência limitada</b><span>Modo "tartaruga": desempenho reduzido para proteger o sistema (ex.: bateria muito baixa).</span></div></div>
+<div class="it"><svg class="c-amber"><use href="#i-fog"/></svg><div><b>Luz de neblina traseira</b><span>Neblina traseira acesa.</span></div></div>
+<div class="it"><svg class="c-blue"><use href="#i-highbeam"/></svg><div><b>Farol alto</b><span>Farol alto ligado — azul é a única luz "informativa" azul do painel.</span></div></div>
+<div class="it"><svg class="c-green"><use href="#i-cruise"/></svg><div><b>ACC / ICC ativo</b><span>Cruzeiro adaptativo/inteligente em operação (Seção 04).</span></div></div>
+</div>
+<p class="nota">Ícones redesenhados para este guia a partir dos símbolos normalizados — não são reproduções da arte do manual. A lista completa de luzes está no capítulo "Painel de instrumentos" do manual do proprietário.</p>
+
+<p class="mrefs"><a class="mref" data-p="89">Manual&nbsp;·&nbsp;p.&nbsp;89<em> · Luzes de advertência e indicadores</em></a></p>
+</div></details>
+
+</div>
+</section>
+
+<!-- ========== 03 ========== -->
+<section class="mod" id="s3">
+<div class="sec-head"><span class="num">Seção 03</span><h2>Dirigir e economizar</h2></div>
+<figure class="sbanner"><img src="https://www.datocms-assets.com/185491/1766546415-technology-emi-super-hybrid.jpg?auto=format&w=900" alt="" loading="lazy" onerror="this.style.display='none'"><figcaption>EM-i Super Hybrid</figcaption></figure>
+<div class="grupo">
+
+<details><summary>Como o sistema híbrido funciona<span class="vbadge">vídeo</span></summary><div class="body">
+<p>O EM-i combina duas fontes de força — motor elétrico e motor a combustão — e gerencia tudo <b>automaticamente</b>, sem intervenção do motorista:</p>
+<table>
+<tr><td>Baixas velocidades</td><td>Predominantemente <b>elétrico</b>: suave, silencioso e eficiente.</td></tr>
+<tr><td>Aceleração forte</td><td>Elétrico + combustão <b>trabalham juntos</b>.</td></tr>
+<tr><td>Velocidades médias/altas</td><td>O sistema escolhe sozinho o modo mais eficiente.</td></tr>
+<tr><td>Frenagem/desaceleração</td><td>Recupera a energia que seria desperdiçada e <b>recarrega a bateria</b>.</td></tr>
+</table>
+<div class="aviso g"><span class="i">✓</span><span><b>Recomendação oficial Geely:</b> mantenha a bateria de tração sempre carregada, <b>mesmo com recargas curtas</b>. Assim a condução fica preferencialmente elétrica — mais econômica e ecológica.</span></div>
+<a class="vlink" href="https://www.youtube.com/watch?v=8g6qY7YQmxI" target="_blank" rel="noopener">
+<span class="play">▶</span><span><span class="tt">Sistema Híbrido</span><br><span class="st">Vídeo oficial Geely Brasil · nº 1</span></span><span class="go">›</span></a>
+
+<p class="mrefs"><a class="mref" data-p="109">Manual&nbsp;·&nbsp;p.&nbsp;109<em> · Instruções de condução</em></a></p>
+</div></details>
+
+<details><summary>Trocar o modo de condução<span class="vbadge">vídeo</span></summary><div class="body">
+<ol class="passos">
+<li>Deslize <b>para baixo o menu rápido</b>.</li>
+<li>Toque no modo desejado — <b>Elétrico puro</b>, <b>Híbrido</b> ou <b>Potência</b> (botões fixos, sempre ali).</li>
+</ol>
+<span class="cam">Ou: <b>Configurações do veículo</b><span class="s">›</span><b>Condução</b><span class="s">›</span><b>Modo de direção</b></span>
+<table>
+<tr><td>Elétrico puro</td><td>Prioriza o motor elétrico: silencioso, eficiente, menor consumo. Cidade e bateria carregada.</td></tr>
+<tr><td>Híbrido</td><td>O carro combina os dois motores sozinho, equilibrando desempenho, eficiência e autonomia.</td></tr>
+<tr><td>Potência</td><td>Potência extra e aceleração mais rápida — ultrapassagens.</td></tr>
+</table>
+<div class="aviso w"><span class="i">!</span><span>Quando a carga atinge o <b>limite mínimo de proteção</b> (~25%), o modo elétrico puro é <b>temporariamente desativado</b> — o carro reserva energia para o híbrido.</span></div>
+<a class="vlink" href="https://www.youtube.com/watch?v=aUXLvOLpN1s" target="_blank" rel="noopener">
+<span class="play">▶</span><span><span class="tt">Modo de Condução</span><br><span class="st">Vídeo oficial Geely Brasil · nº 7</span></span><span class="go">›</span></a>
+
+<p class="mrefs"><a class="mref" data-p="117">Manual&nbsp;·&nbsp;p.&nbsp;117<em> · Modo de condução</em></a></p>
+</div></details>
+
+<details><summary>Menu de condução completo (regeneração e alertas)<span class="vbadge">vídeo</span></summary><div class="body">
+<p>No <b>menu de condução</b> da tela central você ajusta em um só lugar:</p>
+<ul class="pts">
+<li><b>Modo</b> (elétrico puro, híbrido, potência).</li>
+<li><b>Nível de regeneração de energia</b> — otimiza a recarga nas frenagens e desacelerações. Padrão: Auto.</li>
+<li><b>Assistências:</b> aviso de saída de faixa e alertas de velocidade (ligar/desligar).</li>
+</ul>
+<div class="aviso w"><span class="i">!</span><span><b>Dica oficial:</b> algumas configurações só podem ser <b>confirmadas com a marcha em D</b>. Se o botão de confirmar não responder, verifique a marcha.</span></div>
+<a class="vlink" href="https://www.youtube.com/watch?v=ZX4wv04_ZNo" target="_blank" rel="noopener">
+<span class="play">▶</span><span><span class="tt">Modos de Condução — configurações</span><br><span class="st">Vídeo oficial Geely Brasil · nº 17</span></span><span class="go">›</span></a>
+
+<p class="mrefs"><a class="mref" data-p="120">Manual&nbsp;·&nbsp;p.&nbsp;120<em> · Recuperação de energia</em></a></p>
+</div></details>
+
+<details><summary>Sensação do pedal de freio</summary><div class="body">
+<ol class="passos">
+<li>Abra <b>Configurações do veículo › Pedal de direção › Freio</b>.</li>
+<li>Escolha <b>Conforto</b> (progressivo e suave) ou <b>Esportivo</b> (resposta firme).</li>
+</ol>
+
+<p class="mrefs"><a class="mref" data-p="119">Manual&nbsp;·&nbsp;p.&nbsp;119<em> · Freio de serviço</em></a></p>
+</div></details>
+
+<details><summary>Setup recomendado para o dia a dia <span class="tag">Sugestão</span></summary><div class="body">
+<table>
+<tr><td>Modo de condução</td><td><b>Elétrico</b> na cidade · <b>Híbrido</b> na estrada</td></tr>
+<tr><td>Conservação de energia</td><td><b>Inteligente</b> (evite a Forçada no cotidiano)</td></tr>
+<tr><td>Regeneração</td><td>Auto ou intensidade alta</td></tr>
+<tr><td>Pedal de freio</td><td>Conforto</td></tr>
+<tr><td>Ar-condicionado</td><td>AUTO — ajuste só a temperatura</td></tr>
+<tr><td>Bateria</td><td>Sempre carregada, mesmo com recargas curtas (dica Geely)</td></tr>
+</table>
+</div></details>
+
+<details><summary>Hábitos que reduzem consumo</summary><div class="body">
+<ul class="pts">
+<li>Acelere com suavidade nas saídas.</li>
+<li>Faixa econômica: 40–60 km/h na cidade · 80–100 km/h na estrada.</li>
+<li>Freie cedo e de leve — a regeneração trabalha por você.</li>
+<li>Acima de 80 km/h, janelas fechadas.</li>
+<li>Pneus sempre calibrados.</li>
+</ul>
+</div></details>
+
+</div>
+</section>
+
+<!-- ========== 04 ========== -->
+<section class="mod" id="s4">
+<div class="sec-head"><span class="num">Seção 04</span><h2>Volante, bancos e assistências</h2>
+<p>Posição de dirigir e sistemas ADAS que trabalham por você.</p></div>
+<figure class="sbanner"><img src="https://www.datocms-assets.com/185491/1766552702-driving-safety-intelligent-cruise-control.png?auto=format&w=900" alt="" loading="lazy" onerror="this.style.display='none'"><figcaption>Condução &amp; Segurança</figcaption></figure>
+
+<p class="sub-head">Posição de dirigir</p>
+<div class="grupo">
+
+<details><summary><svg class="cico"><use href="#i-seat"/></svg>Ajustar o banco do motorista (e salvar 3 perfis)<span class="vbadge">vídeo</span></summary><div class="body">
+<p><b>Pelos comandos laterais do banco:</b></p>
+<ol class="passos">
+<li>Deslize o interruptor <b>para a frente/trás</b> para regular a distância.</li>
+<li>Ajuste o <b>ângulo do encosto</b> mantendo as costas bem apoiadas.</li>
+<li>Deslize <b>para cima/baixo</b> para regular a altura e a visibilidade.</li>
+</ol>
+<p><b>Pela tela (com memória):</b></p>
+<ol class="passos">
+<li>Abra <b>Configurações do veículo › Controles › Ajustes do banco</b>.</li>
+<li>Ajuste frente/trás, inclinação e altura.</li>
+<li>Toque em <b>Salvar</b> — você pode memorizar <b>até 3 perfis</b> personalizados.</li>
+</ol>
+<div class="aviso d"><span class="i">!</span><span>Nunca ajuste o banco em movimento. Evite encosto muito inclinado (piora a proteção em colisão) e não deixe objetos sob o assento — danificam o ajuste elétrico.</span></div>
+<a class="vlink" href="https://www.youtube.com/watch?v=iTwrTOnQZjs" target="_blank" rel="noopener">
+<span class="play">▶</span><span><span class="tt">Ajuste Assento Motorista</span><br><span class="st">Vídeo oficial Geely Brasil · nº 15</span></span><span class="go">›</span></a>
+
+<p class="mrefs"><a class="mref" data-p="57">Manual&nbsp;·&nbsp;p.&nbsp;57<em> · Ajuste do assento do motorista</em></a><a class="mref" data-p="58">Manual&nbsp;·&nbsp;p.&nbsp;58<em> · Memória do banco</em></a></p>
+</div></details>
+
+<details><summary><svg class="cico"><use href="#i-wheel"/></svg>Ajustar o volante e a direção (EPS)<span class="vbadge">vídeo</span></summary><div class="body">
+<p><b>Posição física do volante:</b></p>
+<ol class="passos">
+<li>Solte completamente a <b>alavanca abaixo da coluna de direção</b>.</li>
+<li>Com as duas mãos, ajuste o volante para cima/baixo e para frente/trás.</li>
+<li>Retorne a alavanca à posição original e confira se o volante está <b>firmemente travado</b>.</li>
+</ol>
+<p><b>Peso da direção (assistência elétrica):</b></p>
+<ol class="passos">
+<li>Abra <b>Configurações do veículo › Condução › Assistência de direção</b>.</li>
+<li>Escolha o nível de força conforme seu estilo — a EPS já varia sozinha com a velocidade (leve em manobras, firme em rodovia).</li>
+</ol>
+<div class="aviso d"><span class="i">!</span><span>Nunca ajuste o volante em movimento. Direção pesada ou luz <b>EPS</b> acesa no painel? Procure uma concessionária Geely.</span></div>
+<a class="vlink" href="https://www.youtube.com/watch?v=73HXeKCzl18" target="_blank" rel="noopener">
+<span class="play">▶</span><span><span class="tt">Direção Assistida (EPS) e Ajustes do Volante</span><br><span class="st">Vídeo oficial Geely Brasil · nº 10</span></span><span class="go">›</span></a>
+
+<p class="mrefs"><a class="mref" data-p="60">Manual&nbsp;·&nbsp;p.&nbsp;60<em> · Ajuste do volante</em></a><a class="mref" data-p="129">Manual&nbsp;·&nbsp;p.&nbsp;129<em> · Direção assistida elétrica</em></a></p>
+</div></details>
+
+</div>
+
+<p class="sub-head">Vidros, espelhos, teto e limpadores</p>
+<div class="grupo">
+
+<details><summary>Retrovisores externos — ajuste, rebatimento e aquecimento</summary><div class="body">
+<ol class="passos">
+<li>No painel da porta do motorista, pressione <b>L</b> ou <b>R</b> para escolher o espelho.</li>
+<li><b>Deslize o interruptor</b> para cima/baixo/lados até o ângulo ideal; pressione o botão de novo para sair da seleção.</li>
+<li><b>Rebater eletricamente:</b> pressione <b>L e R ao mesmo tempo</b>; repita para abrir. Rebatidos, eles <b>abrem sozinhos a 30 km/h</b>.</li>
+<li><b>Desembaçar/degelar:</b> use o botão de desembaçamento traseiro no painel do ar — aquece também os retrovisores e desliga sozinho.</li>
+</ol>
+<span class="cam">Rebater ao travar o carro: <b>Configurações do veículo</b><span class="s">›</span><b>Controle do veículo</b><span class="s">›</span><b>Recolher espelhos ao trancar</b></span>
+<div class="aviso w"><span class="i">!</span><span>Com gelo no espelho, não force o ajuste nem raspe: use o <b>aquecimento</b> e espere derreter.</span></div>
+<p class="mrefs"><a class="mref" data-p="63">Manual&nbsp;·&nbsp;p.&nbsp;63<em> · Ajuste dos retrovisores</em></a><a class="mref" data-p="65">Manual&nbsp;·&nbsp;p.&nbsp;65<em> · Rebatimento elétrico</em></a></p>
+</div></details>
+
+<details><summary>Retrovisor interno antiofuscante</summary><div class="body">
+<ul class="pts">
+<li><b>Manual:</b> mova a alavanca sob o espelho para reduzir o ofuscamento noturno; empurre de volta para a posição normal.</li>
+<li><b>Eletrônico (se equipado):</b> um sensor escurece o espelho automaticamente conforme a luz que vem de trás; desativa sozinho na ré e com o carro desligado.</li>
+<li>Não cole adesivos nem pendure objetos no espelho — atrapalham o sensor.</li>
+</ul>
+<p class="mrefs"><a class="mref" data-p="66">Manual&nbsp;·&nbsp;p.&nbsp;66<em> · Espelho retrovisor interno</em></a></p>
+</div></details>
+
+<details><summary>Vidros elétricos — truques que poucos conhecem</summary><div class="body">
+<ul class="pts">
+<li><b>Um toque:</b> empurre ou puxe o interruptor <b>até o fim</b> e solte — o vidro abre/fecha sozinho (toque de novo para parar).</li>
+<li><b>Pela chave:</b> <b>segure destravar</b> = os 4 vidros abrem juntos; <b>segure travar</b> = fecham juntos (ótimo para arejar antes de entrar).</li>
+<li><b>Fechar ao trancar:</b> ative em <b>Configurações do veículo › Controle do veículo › Portas e janelas</b>.</li>
+<li><b>Trava dos vidros traseiros:</b> botão de bloqueio no painel do motorista — os traseiros passam a responder só aos comandos do motorista.</li>
+<li><b>Antiesmagamento:</b> se algo ficar preso no fechamento automático, o vidro para e desce sozinho.</li>
+</ul>
+<p class="nota">Usou muito os vidros em sequência e eles pararam? É a <b>proteção térmica</b> — aguarde um pouco. Se após trocar/desconectar a bateria 12 V o um-toque falhar, o vidro precisa de <b>reaprendizado</b> (suba e desça o vidro completo segurando 3 s em cada extremo).</p>
+<p class="mrefs"><a class="mref" data-p="67">Manual&nbsp;·&nbsp;p.&nbsp;67<em> · Abertura/fechamento das janelas</em></a><a class="mref" data-p="68">Manual&nbsp;·&nbsp;p.&nbsp;68<em> · Antiesmagamento e reaprendizado</em></a></p>
+</div></details>
+
+<details><summary>Teto solar panorâmico e cortina (Max/Ultra)</summary><div class="body">
+<ol class="passos">
+<li>Deslize o menu rápido e toque no botão do <b>teto solar/persiana</b> (ou Configurações do veículo › Controle rápido).</li>
+<li>Escolha abrir o vidro, só a cortina, ou a posição <b>basculada</b> (ventilação).</li>
+</ol>
+<ul class="pts">
+<li><b>Posição de conforto:</b> acima de 5 km/h o teto abre primeiro até ~<b>70%</b> — é o ponto de menor ruído de vento; comande de novo para abrir tudo.</li>
+<li>Tem <b>antiesmagamento</b>, como os vidros.</li>
+<li>Estacionou no sol por muito tempo? Feche a cortina para proteger o interior.</li>
+</ul>
+<p class="mrefs"><a class="mref" data-p="69">Manual&nbsp;·&nbsp;p.&nbsp;69<em> · Teto solar panorâmico</em></a><a class="mref" data-p="73">Manual&nbsp;·&nbsp;p.&nbsp;73<em> · Posição de conforto</em></a></p>
+</div></details>
+
+<details><summary>Limpadores de para-brisa e sensor de chuva</summary><div class="body">
+<ul class="pts">
+<li><b>Automático:</b> alavanca na posição AUTO — a velocidade acompanha a chuva; há dois níveis de sensibilidade.</li>
+<li><b>Toque único:</b> pressione o botão da ponta da alavanca até o <b>primeiro estágio</b> — uma passada.</li>
+<li><b>Lavar:</b> pressione até o <b>segundo estágio</b> — esguicha e limpa; ao soltar, faz mais alguns ciclos.</li>
+<li><b>Traseiro:</b> interruptor próprio na alavanca (limpar contínuo e lavar).</li>
+<li><b>Bico aquecido:</b> em frio intenso, o esguicho aquece sozinho (desliga acima de ~4 °C).</li>
+</ul>
+<div class="aviso w"><span class="i">!</span><span>Nunca acione os limpadores com o vidro <b>seco ou com areia</b> — risca o para-brisa e gasta as palhetas.</span></div>
+<p class="mrefs"><a class="mref" data-p="75">Manual&nbsp;·&nbsp;p.&nbsp;75<em> · Uso do limpador</em></a></p>
+</div></details>
+
+<details><summary>Head-up display (HUD) — Max/Ultra</summary><div class="body">
+<p>Projeta no para-brisa, à frente do motorista, a <b>velocidade</b>, o <b>limite da via</b>, a <b>navegação</b>, o status dos assistentes e chamadas Bluetooth.</p>
+<ol class="passos">
+<li>Abra <b>Configurações do veículo › Controle do veículo › Ajuste do HUD</b> (há atalho no menu rápido).</li>
+<li>Ajuste <b>altura</b>, <b>brilho</b> (com opção automática) e <b>ângulo</b>; toque em <b>Salvar</b>.</li>
+<li>Em neve, ative o <b>modo neve</b> para melhorar a leitura.</li>
+</ol>
+<p class="nota">Óculos de sol <b>polarizados</b> escurecem a imagem do HUD — é característica da tecnologia, não defeito.</p>
+<p class="mrefs"><a class="mref" data-p="106">Manual&nbsp;·&nbsp;p.&nbsp;106<em> · Head-up display</em></a></p>
+</div></details>
+
+</div>
+
+<p class="sub-head">ADAS — assistências à condução</p>
+
+<div class="intro">
+<b>ICC ou ACC? Entenda a diferença.</b> O <b>ACC (Controle de Cruzeiro Adaptativo)</b> atua apenas no eixo <b>longitudinal</b>: mantém a velocidade que você definiu e acelera ou freia sozinho para preservar a distância do carro à frente — a direção continua 100% nas suas mãos. O <b>ICC (Controle de Cruzeiro Inteligente)</b> é o ACC <b>somado ao controle lateral</b>: além de velocidade e distância, ele mantém o carro centralizado na faixa e pode até completar a ultrapassagem quando você aciona o pisca. Em resumo: <b>ACC cuida do pé; ICC cuida do pé e assiste as mãos</b>. Nos dois casos o sistema é um assistente — o motorista permanece o único responsável e deve supervisionar o tempo todo.
+</div>
+
+<div class="grupo">
+
+<details><summary><svg class="cico"><use href="#i-cruise"/></svg>Controle de cruzeiro adaptativo (ACC)<span class="vbadge">vídeo</span></summary><div class="body">
+<p>Ajusta a velocidade <b>automaticamente</b> com base na distância do carro à frente, mantendo o afastamento seguro.</p>
+<p><b>Ativar:</b></p>
+<ol class="passos">
+<li>Habilite na tela: <b>Configurações do veículo › Assistente de condução › Piloto automático adaptativo</b>.</li>
+<li>Em condução, pressione o botão <b>OK</b> no <b>lado esquerdo do volante</b>.</li>
+</ol>
+<p><b>Usar pelos botões do volante:</b></p>
+<table>
+<tr><td>Setas ← / →</td><td>Ajustam a <b>distância desejada</b> do veículo à frente.</td></tr>
+<tr><td>Pisca à esquerda</td><td>Com o ACC ativo, o sistema <b>acelera para auxiliar a ultrapassagem</b>.</td></tr>
+<tr><td>Botão de retomada</td><td>Volta à velocidade definida anteriormente.</td></tr>
+<tr><td>Cancelar</td><td>Botão no lado esquerdo do volante ou <b>pedal de freio</b>.</td></tr>
+</table>
+<ul class="pts">
+<li><b>Para e anda no trânsito:</b> ao parar completamente, o ACC mantém o carro parado; a retomada é automática se o veículo à frente voltar a andar <b>em até 5 segundos</b> (depois disso, use o botão de retomada ou o acelerador).</li>
+<li>Falhas em sensores, freios ou ESC <b>desativam o ACC automaticamente</b>.</li>
+</ul>
+<p class="nota">Vídeo gravado na versão EX5 100% elétrica — o funcionamento no EM-i é equivalente.</p>
+<a class="vlink" href="https://www.youtube.com/watch?v=drZIRlp3NuY" target="_blank" rel="noopener">
+<span class="play">▶</span><span><span class="tt">ACC — Controle de Cruzeiro Adaptativo</span><br><span class="st">Vídeo oficial Geely Brasil · EX5</span></span><span class="go">›</span></a>
+
+<p class="mrefs"><a class="mref" data-p="139">Manual&nbsp;·&nbsp;p.&nbsp;139<em> · Piloto automático adaptativo</em></a></p>
+</div></details>
+
+<details><summary><svg class="cico"><use href="#i-cruise"/></svg>Piloto automático inteligente (ICC)<span class="vbadge">vídeo</span></summary><div class="body">
+<p>O ICC controla a <b>velocidade</b> e oferece <b>assistência direcional</b> (centralização na faixa) entre <b>0 e 150 km/h</b> — e pode realizar <b>ultrapassagens automáticas</b> quando você aciona o pisca.</p>
+<p><b>Ativar:</b></p>
+<ol class="passos">
+<li>Habilite na tela: <b>Configurações do veículo › Assistente de condução › Piloto automático inteligente (ICC)</b>.</li>
+<li>Em condução, pressione o botão <b>OK</b> no <b>lado esquerdo do volante</b>.</li>
+</ol>
+<p><b>Ajustar pelos botões do volante:</b></p>
+<table>
+<tr><td>Setas ↑ / ↓</td><td>Aumentam ou diminuem a <b>velocidade</b> de cruzeiro.</td></tr>
+<tr><td>Setas ← / →</td><td>Aumentam ou diminuem a <b>distância</b> do veículo à frente.</td></tr>
+</table>
+<ul class="pts">
+<li>Ativado com o carro <b>parado</b>, a velocidade inicial é de <b>30 km/h</b>.</li>
+<li>O painel exibe símbolos com o status de velocidade, controle lateral e distância do veículo à frente.</li>
+</ul>
+<div class="aviso d"><span class="i">!</span><span>O ICC é um <b>assistente</b>: mantenha as mãos no volante, supervisione sempre e esteja pronto para assumir o controle.</span></div>
+<p class="nota">Vídeo gravado na versão EX5 100% elétrica — o funcionamento no EM-i é equivalente.</p>
+<a class="vlink" href="https://www.youtube.com/watch?v=v22cplHtECk" target="_blank" rel="noopener">
+<span class="play">▶</span><span><span class="tt">ICC — Controle de Cruzeiro Inteligente</span><br><span class="st">Vídeo oficial Geely Brasil · EX5</span></span><span class="go">›</span></a>
+
+<p class="mrefs"><a class="mref" data-p="147">Manual&nbsp;·&nbsp;p.&nbsp;147<em> · Assistência de cruzeiro inteligente</em></a></p>
+</div></details>
+
+<details><summary>Partida em rampa (HAC) e descida controlada (HDC)<span class="vbadge">vídeo</span></summary><div class="body">
+<p><b>HAC — assistente de partida em rampa:</b> ao arrancar numa subida, mantém a pressão de frenagem por ~<b>2 segundos</b>, evitando que o carro recue. Se não acelerar nesse tempo, o carro pode se mover.</p>
+<p><b>HDC — controle de descida:</b> controla sozinho a velocidade em descidas íngremes.</p>
+<ol class="passos">
+<li>Abra <b>Configurações do veículo › Condução</b>.</li>
+<li>Na seção <b>Assistente de condução</b>, ative <b>Controle de descida de rampa (HDC)</b>.</li>
+</ol>
+<ul class="pts">
+<li>Ativa apenas <b>abaixo de 35 km/h</b>; desliga sozinho <b>acima de 60 km/h</b>.</li>
+<li>Freios muito quentes podem deixá-lo temporariamente indisponível.</li>
+<li>Indicador de falha aceso/amarelo = HDC não ativa.</li>
+</ul>
+<a class="vlink" href="https://www.youtube.com/watch?v=WpyS2L3Cg8M" target="_blank" rel="noopener">
+<span class="play">▶</span><span><span class="tt">Sistemas de Assistência à Condução</span><br><span class="st">Vídeo oficial Geely Brasil · nº 11</span></span><span class="go">›</span></a>
+
+<p class="mrefs"><a class="mref" data-p="127">Manual&nbsp;·&nbsp;p.&nbsp;127<em> · HAC e controle de descida</em></a></p>
+</div></details>
+
+<details><summary>Assistência de frenagem de emergência</summary><div class="body">
+<p>Numa frenagem de emergência, o sistema <b>amplifica automaticamente a força</b> aplicada pelo motorista, reduzindo a distância de parada. É um suporte — mantenha distância segura e atenção sempre.</p>
+
+<p class="mrefs"><a class="mref" data-p="126">Manual&nbsp;·&nbsp;p.&nbsp;126<em> · Assistência de frenagem (BA)</em></a></p>
+</div></details>
+
+<details><summary>Frenagem pós-colisão<span class="vbadge">vídeo</span></summary><div class="body">
+<p>Após uma colisão, o sistema freia o carro <b>automaticamente</b> e o mantém parado, reduzindo a energia cinética e o risco de colisões subsequentes. As luzes de advertência podem piscar durante a atuação.</p>
+<ul class="pts">
+<li>Ativa por padrão sempre que o carro liga — <b>não pode ser desativada</b>.</li>
+<li>Pode não atuar se houver falha em sistemas essenciais de frenagem.</li>
+</ul>
+<a class="vlink" href="https://www.youtube.com/watch?v=2m3G8tdCzBA" target="_blank" rel="noopener">
+<span class="play">▶</span><span><span class="tt">Frenagem Pós-colisão</span><br><span class="st">Vídeo oficial Geely Brasil · nº 6</span></span><span class="go">›</span></a>
+
+<p class="mrefs"><a class="mref" data-p="123">Manual&nbsp;·&nbsp;p.&nbsp;123<em> · Frenagem pós-colisão (PIB)</em></a></p>
+</div></details>
+
+<details><summary>Permanência em faixa (LKA) e aviso de saída</summary><div class="body">
+<p>Acima de <b>65 km/h</b>, a câmera frontal e os radares identificam as faixas; se o carro começa a sair sem seta, o sistema <b>avisa (LDW)</b> e pode aplicar <b>força corretiva no volante</b> (LKA/ELKA) para evitar a saída ou uma colisão lateral.</p>
+<ul class="pts">
+<li>Feito para <b>rodovias e vias arteriais</b> — evite usar em ruas com ciclistas/pedestres e obras.</li>
+<li>Com o <b>ESC desligado</b>, LKA e ELKA não funcionam.</li>
+<li>Câmera suja, chuva forte e faixas apagadas degradam o sistema.</li>
+</ul>
+<p class="mrefs"><a class="mref" data-p="158">Manual&nbsp;·&nbsp;p.&nbsp;158<em> · Assistência de permanência na faixa</em></a></p>
+</div></details>
+
+<details><summary>Frenagem autônoma de emergência (CMSF)</summary><div class="body">
+<p>A assistência de mitigação de colisão frontal detecta <b>veículos, pedestres e ciclistas</b>: alerta por som e imagem e, se você frear tarde, fraco ou não frear, <b>freia automaticamente</b> para evitar ou reduzir a colisão.</p>
+<div class="aviso d"><span class="i">!</span><span>É um sistema <b>auxiliar</b> — não cobre todas as condições de clima e via. A responsabilidade pela distância segura continua sendo do motorista.</span></div>
+<span class="cam">Ajustes: <b>Configurações do veículo</b><span class="s">›</span><b>Assistência à condução</b><span class="s">›</span><b>Configurações de segurança</b><span class="s">›</span><b>Assistência de colisão frontal</b></span>
+<p class="mrefs"><a class="mref" data-p="162">Manual&nbsp;·&nbsp;p.&nbsp;162<em> · Mitigação de colisão frontal</em></a></p>
+</div></details>
+
+<details><summary>Leitura de placas e alerta de velocidade (TSI)</summary><div class="body">
+<p>A câmera frontal + dados do mapa mostram no painel o <b>limite de velocidade</b> da via e placas de proibição; se você excede o limite, o carro <b>alerta</b>.</p>
+<ol class="passos">
+<li>Abra <b>Configurações do veículo › Assistência à condução › Configurações de segurança › Lembrete inteligente</b>.</li>
+<li>Em <b>Reconhecimento de limite de velocidade</b>, escolha como quer ser avisado.</li>
+</ol>
+<p class="nota">Placas sujas, tortas ou encobertas — e mapas desatualizados — podem gerar leituras erradas. O limite mostrado não substitui a sinalização real.</p>
+<p class="mrefs"><a class="mref" data-p="168">Manual&nbsp;·&nbsp;p.&nbsp;168<em> · Lembrete de sinais de trânsito</em></a></p>
+</div></details>
+
+<details><summary>Ponto cego e radares traseiros (LCA · RCW · DOW · RCTA)</summary><div class="body">
+<p>Radares no para-choque traseiro vigiam o que você não vê. A luz nos <b>retrovisores externos</b> acende/pisca e há alerta sonoro:</p>
+<table>
+<tr><td>LCA / ponto cego</td><td>Vigia o ponto cego e veículos aproximando rápido por trás ao <b>trocar de faixa</b> (15–150 km/h).</td></tr>
+<tr><td>RCW</td><td>Alerta de <b>colisão traseira</b> iminente.</td></tr>
+<tr><td>DOW</td><td>Ao <b>abrir a porta</b> parado, avisa se vem carro, moto ou ciclista.</td></tr>
+<tr><td>RCTA</td><td>Saindo de vaga <b>de ré</b>, alerta sobre tráfego cruzando atrás.</td></tr>
+</table>
+<span class="cam">Ativar cada um: <b>Configurações do veículo</b><span class="s">›</span><b>Assistência à condução</b><span class="s">›</span><b>Configurações de segurança</b></span>
+<p class="nota">Luz verde do monitoramento no painel = sistema OK; vermelha = falha. Mantenha as laterais do para-choque traseiro limpas.</p>
+<p class="mrefs"><a class="mref" data-p="170">Manual&nbsp;·&nbsp;p.&nbsp;170<em> · Radar lateral traseiro</em></a><a class="mref" data-p="171">Manual&nbsp;·&nbsp;p.&nbsp;171<em> · Aviso de mudança de faixa</em></a></p>
+</div></details>
+
+<details><summary>Detecção de fadiga e bloqueio de álcool</summary><div class="body">
+<ul class="pts">
+<li><b>Fadiga/distração:</b> acima de 10 km/h, a câmera do motorista detecta sono e desatenção e alerta por som, imagem e vibração, sugerindo pausa. Ative em <b>Configurações › Assistência à condução › Lembrete inteligente</b>.</li>
+<li>Óculos escuros, máscara ou franja cobrindo o rosto reduzem a detecção.</li>
+<li><b>Bloqueio de álcool*</b>: com a função ativada (requer habilitação na concessionária), o painel pede um <b>teste de sopro</b> na partida; acima do padrão de segurança, o carro <b>não se move</b>.</li>
+</ul>
+<p class="mrefs"><a class="mref" data-p="174">Manual&nbsp;·&nbsp;p.&nbsp;174<em> · Detecção de fadiga</em></a><a class="mref" data-p="175">Manual&nbsp;·&nbsp;p.&nbsp;175<em> · Bloqueio de álcool</em></a></p>
+</div></details>
+
+<details><summary>Sensores de estacionamento (radar dianteiro e traseiro)</summary><div class="body">
+<p>Detectam obstáculos a até <b>0,7 m à frente</b> e <b>1,5 m atrás</b>; a tela mostra blocos coloridos e o bipe acelera conforme você se aproxima. A menos de <b>30 cm</b>, o som fica contínuo e aparece <b>“Por favor, pare”</b>.</p>
+<ol class="passos">
+<li>Volume do alerta: <b>Configurações do veículo › Assistência à condução › Configurações de segurança</b> — Fraco, Médio ou Forte.</li>
+</ol>
+<div class="aviso w"><span class="i">!</span><span>Radar não enxerga tudo: objetos muito baixos, finos ou colados no carro podem passar despercebidos. Olhe sempre.</span></div>
+<p class="mrefs"><a class="mref" data-p="177">Manual&nbsp;·&nbsp;p.&nbsp;177<em> · Assistência de estacionamento</em></a><a class="mref" data-p="179">Manual&nbsp;·&nbsp;p.&nbsp;179<em> · Sistema de visão traseira</em></a></p>
+</div></details>
+
+<details><summary>Som de alerta para pedestres (carro silencioso)</summary><div class="body">
+<p>Abaixo de <b>30 km/h</b> (em D ou R), o carro emite um som externo para avisar pedestres da aproximação — importante porque no modo elétrico ele é quase inaudível.</p>
+<span class="cam">Escolher o efeito sonoro: <b>Configurações do veículo</b><span class="s">›</span><b>Configurações de som</b><span class="s">›</span><b>Sons de alerta</b></span>
+<p class="mrefs"><a class="mref" data-p="129">Manual&nbsp;·&nbsp;p.&nbsp;129<em> · Sistema de alerta de pedestres</em></a></p>
+</div></details>
+
+</div>
+</section>
+
+<!-- ========== 05 ========== -->
+<section class="mod" id="s5">
+<div class="sec-head"><span class="num">Seção 05</span><h2>Central multimídia — mapa da tela</h2>
+<p>Tela de 15,4" fixa (FLYME AUTO). Entenda as três áreas antes de tudo.</p></div>
+<figure class="sbanner"><img src="https://www.datocms-assets.com/185491/1766545883-interior-immersive-digital-experience.jpg?auto=format&w=900" alt="" loading="lazy" onerror="this.style.display='none'"><figcaption>Flyme Auto</figcaption></figure>
+<div class="grupo">
+
+<details><summary>Barra superior (status)</summary><div class="body">
+<p>Fica no topo. Da esquerda para a direita você encontra:</p>
+<ul class="pts">
+<li><b>Perfil do motorista</b> — toque para trocar ou criar perfis.</li>
+<li><b>Ícone do celular no carregador por indução</b> — aparece quando há celular carregando.</li>
+<li><b>Dispositivos Bluetooth</b> — toque para alternar o celular entre projeção (CarPlay/Android Auto) e "só áudio + viva-voz".</li>
+<li><b>Indicador 4G</b> da internet embarcada (pode ser ocultado).</li>
+<li><b>Volume</b> — toque para abrir os volumes independentes.</li>
+<li><b>Hora, data e dia da semana.</b></li>
+</ul>
+</div></details>
+
+<details><summary>Menu deslizante (deslizar de cima para baixo)</summary><div class="body">
+<p>O centro de controle do carro. Deslize <b>do topo para baixo</b> em qualquer tela para ver:</p>
+<ul class="pts">
+<li>Barras de <b>brilho</b> e <b>volume</b>.</li>
+<li>Botão de <b>desligamento do veículo</b>.</li>
+<li>Modos de condução <b>Elétrico · Híbrido · Potência</b> (fixos).</li>
+<li>Cenários <b>Repouso</b> e <b>Acampamento</b> (fixos).</li>
+<li><b>Atalhos personalizáveis</b> (ventilação do banco, som espacial, carregador por indução…).</li>
+<li>Botão <b>Editar</b> para trocar os atalhos.</li>
+</ul>
+</div></details>
+
+<details><summary>Barra fixa inferior (sempre visível)</summary><div class="body">
+<p>Presente em <b>qualquer tela</b> — inclusive dentro do CarPlay e do Android Auto. Da esquerda para a direita:</p>
+<table>
+<tr><td><svg class="tico"><use href="#i-home"/></svg>Home</td><td>Volta à tela inicial do carro.</td></tr>
+<tr><td><svg class="tico"><use href="#i-fan"/></svg>Climatização</td><td>Abre o painel completo do ar-condicionado.</td></tr>
+<tr><td><svg class="tico"><use href="#i-grid"/></svg>Aplicativos</td><td>Lista de apps da central.</td></tr>
+<tr><td><svg class="tico"><use href="#i-gear"/></svg>Configurações</td><td>Todos os ajustes do veículo.</td></tr>
+<tr><td><svg class="tico"><use href="#i-gauge"/></svg>Computador de bordo</td><td>Autonomia, consumo e energia.</td></tr>
+<tr><td><svg class="tico"><use href="#i-cam"/></svg>Câmera 360°</td><td>Visão panorâmica.</td></tr>
+<tr><td><svg class="tico"><use href="#i-fuel"/></svg>Tampa do tanque</td><td>Destrava o bocal de combustível.</td></tr>
+</table>
+<div class="aviso g"><span class="i">✓</span><span>Fluxo típico: você está no GPS → toca em Climatização para ajustar o ar → toca no ícone do CarPlay no topo para voltar. Nunca se perde.</span></div>
+</div></details>
+
+<details><summary>Tela inicial e cartões (widgets)</summary><div class="body">
+<p>A tela inicial mostra cartões como <b>pressão dos pneus</b> e <b>fonte de energia</b>, além dos últimos apps usados.</p>
+<p><b>Reorganizar os cartões:</b></p>
+<ol class="passos">
+<li><b>Toque e segure</b> um cartão.</li>
+<li>Arraste para a nova posição e solte.</li>
+</ol>
+<p class="nota">Pelo menos um cartão precisa permanecer na tela. Novas funções devem chegar por atualização OTA.</p>
+
+<p class="mrefs"><a class="mref" data-p="191">Manual&nbsp;·&nbsp;p.&nbsp;191<em> · Área de trabalho do sistema</em></a></p>
+</div></details>
+
+</div>
+</section>
+
+<!-- ========== 06 ========== -->
+<section class="mod" id="s6">
+<div class="sec-head"><span class="num">Seção 06</span><h2>Multimídia — ajustes rápidos</h2>
+<p>Cada função com o caminho exato, passo a passo.</p></div>
+<div class="grupo">
+
+<details><summary><svg class="cico"><use href="#i-sun"/></svg>Ajustar o brilho da tela</summary><div class="body">
+<ol class="passos">
+<li>Deslize a tela <b>de cima para baixo</b>.</li>
+<li>Arraste a <b>barra de brilho</b> para o nível desejado.</li>
+</ol>
+<p><b>Deixar automático (pelo sensor de luz):</b></p>
+<ol class="passos">
+<li>No mesmo menu deslizante, toque em <b>Brilho automático</b>.</li>
+<li>Para voltar ao manual, desative e ajuste pela barra.</li>
+</ol>
+<p><b>Brilho da tela e do painel separados:</b></p>
+<ol class="passos">
+<li>Abra <b>Configurações do veículo › Exibir (Tela)</b>.</li>
+<li>Ajuste o <b>brilho da central</b> e o <b>brilho do painel de instrumentos</b> de forma independente — cada um com opção automática própria.</li>
+</ol>
+
+<p class="mrefs"><a class="mref" data-p="194">Manual&nbsp;·&nbsp;p.&nbsp;194<em> · Exibir</em></a></p>
+</div></details>
+
+<details><summary>Ajustar volumes (são cinco!)</summary><div class="body">
+<ol class="passos">
+<li>Deslize a tela <b>de cima para baixo</b> e use a <b>barra de volume</b> — ela controla o tipo de som em uso no momento.</li>
+<li>Para controle fino, toque no <b>ícone de volume</b>: abre um painel com volumes independentes.</li>
+</ol>
+<table>
+<tr><td>Mídia</td><td>Música, rádio, apps.</td></tr>
+<tr><td>Navegação</td><td>Instruções do GPS.</td></tr>
+<tr><td>Comandos de voz</td><td>Respostas do "Olá, Geely".</td></tr>
+<tr><td>Chamadas</td><td>Voz da ligação.</td></tr>
+<tr><td>Toque</td><td>Campainha das chamadas.</td></tr>
+</table>
+
+<p class="mrefs"><a class="mref" data-p="194">Manual&nbsp;·&nbsp;p.&nbsp;194<em> · Configurações de som</em></a></p>
+</div></details>
+
+<details><summary>Botão multifuncional do console<span class="vbadge">vídeo</span></summary><div class="body">
+<p>O botão giratório físico controla o <b>volume</b> por padrão — mas pode virar o que você quiser:</p>
+<ol class="passos">
+<li><b>Pressione e segure</b> o botão: abre a interface de personalização na tela.</li>
+<li><b>Gire</b> para escolher a função: papel de parede, luz ambiente, temperatura ou velocidade do ventilador.</li>
+<li><b>Pressione brevemente</b> para confirmar a seleção.</li>
+<li>No uso diário: <b>dois toques breves</b> ativam a função escolhida; <b>gire</b> para ajustar o parâmetro.</li>
+</ol>
+<p class="nota">As funções disponíveis podem variar com a versão de software do veículo.</p>
+<a class="vlink" href="https://www.youtube.com/watch?v=2Ig3rNDmDWw" target="_blank" rel="noopener">
+<span class="play">▶</span><span><span class="tt">Botão Multifuncional</span><br><span class="st">Vídeo oficial Geely Brasil · nº 12</span></span><span class="go">›</span></a>
+
+<p class="mrefs"><a class="mref" data-p="98">Manual&nbsp;·&nbsp;p.&nbsp;98<em> · Botão multifuncional</em></a></p>
+</div></details>
+
+<details><summary>Botão personalizável do volante<span class="vbadge">vídeo</span></summary><div class="body">
+<ol class="passos">
+<li>Abra <b>Configurações do veículo › Controles › Botão personalizável do volante</b>.</li>
+<li>Escolha a função: <b>câmera 360</b>, <b>acionamento do porta-malas</b>, <b>trocar fonte de mídia</b> ou <b>configurações de condução</b>.</li>
+<li>Com "configurações de condução" definida, <b>pressionar 2×</b> o botão abre o atalho do modo de condução.</li>
+</ol>
+<a class="vlink" href="https://www.youtube.com/watch?v=ZX4wv04_ZNo" target="_blank" rel="noopener">
+<span class="play">▶</span><span><span class="tt">Modos de Condução — botão do volante</span><br><span class="st">Vídeo oficial Geely Brasil · nº 17</span></span><span class="go">›</span></a>
+
+<p class="mrefs"><a class="mref" data-p="61">Manual&nbsp;·&nbsp;p.&nbsp;61<em> · Botões do volante</em></a></p>
+</div></details>
+
+<details><summary>Editar os atalhos do menu deslizante</summary><div class="body">
+<ol class="passos">
+<li>Deslize a tela <b>de cima para baixo</b>.</li>
+<li>Toque em <b>Editar</b>.</li>
+<li>Os atalhos em <b>cinza-claro</b> são os que já estão em uso. Toque para remover um e escolha outro no lugar (ex.: trocar "ventilação do assento" por "som espacial").</li>
+<li>Saia da edição — a nova barra fica salva no seu perfil.</li>
+</ol>
+<p class="nota">Os modos de condução e os cenários (Repouso/Acampamento) são fixos e não podem ser trocados.</p>
+</div></details>
+
+<details><summary>Ocultar o indicador 4G</summary><div class="body">
+<ol class="passos">
+<li>Toque no <b>ícone 4G</b> na barra superior.</li>
+<li>Desative a exibição do indicador (a conexão embarcada continua funcionando).</li>
+</ol>
+</div></details>
+
+</div>
+</section>
+
+<!-- ========== 07 ========== -->
+<section class="mod" id="s7">
+<div class="sec-head"><span class="num">Seção 07</span><h2>Multimídia — personalização</h2></div>
+<div class="grupo">
+
+<details><summary>Trocar papel de parede e tema<span class="vbadge">vídeo</span></summary><div class="body">
+<p><b>Papel de parede rápido:</b></p>
+<ol class="passos">
+<li>Vá à <b>tela inicial</b> (botão Home).</li>
+<li><b>Deslize o dedo no meio da tela</b> — as imagens do tema atual alternam.</li>
+</ol>
+<p><b>Trocar o tema (conjunto de imagens):</b></p>
+<ol class="passos">
+<li>Abra <b>Aplicativos › Temas</b> (ou Configurações › Exibir).</li>
+<li>Na interface de temas, <b>toque na imagem desejada</b> para aplicá-la como papel de parede.</li>
+</ol>
+<a class="vlink" href="https://www.youtube.com/watch?v=fYia-9UpmTQ" target="_blank" rel="noopener">
+<span class="play">▶</span><span><span class="tt">Personalização de Tema e Galeria</span><br><span class="st">Vídeo oficial Geely Brasil · nº 3</span></span><span class="go">›</span></a>
+
+<p class="mrefs"><a class="mref" data-p="209">Manual&nbsp;·&nbsp;p.&nbsp;209<em> · Personalização de tema</em></a></p>
+</div></details>
+
+<details><summary>Modo claro, escuro ou automático</summary><div class="body">
+<ol class="passos">
+<li>Abra <b>Configurações do veículo › Exibir (Tela)</b>.</li>
+<li>Escolha <b>Claro</b>, <b>Noturno</b> ou <b>Automático</b> (alterna sozinho conforme a luz).</li>
+</ol>
+
+<p class="mrefs"><a class="mref" data-p="194">Manual&nbsp;·&nbsp;p.&nbsp;194<em> · Exibir</em></a></p>
+</div></details>
+
+<details><summary><svg class="cico"><use href="#i-user"/></svg>Criar e usar perfis de motorista</summary><div class="body">
+<ol class="passos">
+<li>Toque no <b>ícone de perfil</b> na barra superior da tela.</li>
+<li>Crie <b>Perfil 1, 2 ou 3</b> (há também o modo Visitante).</li>
+<li>Faça seus ajustes normalmente — banco, atalhos, tema, som. Tudo fica <b>vinculado ao perfil</b>.</li>
+<li>Outro motorista entrou? Ele toca no perfil dele e a central inteira se reconfigura.</li>
+</ol>
+
+<p class="mrefs"><a class="mref" data-p="206">Manual&nbsp;·&nbsp;p.&nbsp;206<em> · Login e gerenciamento de conta</em></a></p>
+</div></details>
+
+<details><summary>Unidades, idioma, data e hora</summary><div class="body">
+<ol class="passos">
+<li>Abra <b>Configurações do veículo › Exibir › Configurações de unidade</b>.</li>
+<li>Ajuste <b>idioma</b>, <b>temperatura</b>, <b>velocidade/distância</b>, <b>data e hora</b>, unidade de <b>pressão dos pneus</b> e de <b>consumo</b>.</li>
+</ol>
+
+<p class="mrefs"><a class="mref" data-p="194">Manual&nbsp;·&nbsp;p.&nbsp;194<em> · Exibir</em></a></p>
+</div></details>
+
+<details><summary>Iluminação ambiente (fita de LED)</summary><div class="body">
+<ol class="passos">
+<li>Abra <b>Configurações do veículo › Iluminação › Iluminação interior</b>.</li>
+<li>Escolha o comportamento da fita de LED do painel:</li>
+</ol>
+<table>
+<tr><td>Cor sólida</td><td>Uma cor fixa, escolhida na paleta da tela.</td></tr>
+<tr><td>Duas cores</td><td>Alternância entre duas cores definidas.</td></tr>
+<tr><td>Modo de direção</td><td>A cor acompanha o modo de condução ativo.</td></tr>
+<tr><td>Mudança dinâmica</td><td>Variação aleatória contínua.</td></tr>
+</table>
+
+<p class="mrefs"><a class="mref" data-p="81">Manual&nbsp;·&nbsp;p.&nbsp;81<em> · Iluminação interna</em></a></p>
+</div></details>
+
+<details><summary>Faróis: automático, neblina e altura do facho</summary><div class="body">
+<ol class="passos">
+<li>Abra <b>Configurações do veículo › Iluminação</b>.</li>
+<li>Selecione o modo dos faróis — recomendação: <b>Automático</b>.</li>
+<li><b>Arraste para confirmar</b> a escolha (a tela pede esse gesto de segurança).</li>
+<li>No mesmo menu: <b>luz de neblina</b> e <b>altura do facho</b> em 4 níveis.</li>
+</ol>
+<p><b>Farol alto inteligente (IHBC):</b> com os faróis em Automático, empurre a alavanca de luzes para a frente <b>duas vezes</b> — o carro passa a alternar sozinho entre alto e baixo, baixando o facho ao detectar veículos à frente e retomando o alto na via livre (ativo a partir de 40 km/h).</p>
+
+<p class="mrefs"><a class="mref" data-p="77">Manual&nbsp;·&nbsp;p.&nbsp;77<em> · Interruptor de luzes combinado</em></a><a class="mref" data-p="80">Manual&nbsp;·&nbsp;p.&nbsp;80<em> · Farol alto inteligente (IHBC)</em></a></p>
+</div></details>
+
+</div>
+</section>
+
+<!-- ========== 08 ========== -->
+<section class="mod" id="s8">
+<div class="sec-head"><span class="num">Seção 08</span><h2>Computador de bordo e energia</h2>
+<p>Abra pelo ícone dedicado na barra fixa inferior.</p></div>
+<div class="grupo">
+
+<details><summary>Ver autonomia do tanque e da bateria</summary><div class="body">
+<ol class="passos">
+<li>Toque no ícone do <b>computador de bordo</b> na barra inferior.</li>
+<li>Na tela principal aparecem <b>duas medições em km</b>: quanto rende a gasolina no tanque e quanto rende a carga da bateria.</li>
+</ol>
+</div></details>
+
+<details><summary>Limitar a corrente de recarga AC (tomada fraca)</summary><div class="body">
+<p>Útil quando a instalação elétrica do local não inspira confiança.</p>
+<ol class="passos">
+<li>Abra o <b>computador de bordo</b>.</li>
+<li>Toque em <b>Limite de carregamento</b> (vale só para corrente alternada/AC).</li>
+<li>Defina a corrente máxima — por exemplo, <b>10 A</b>. Mesmo num carregador de 32 A, o carro puxará só 10 A.</li>
+</ol>
+<p class="nota">A recarga fica mais lenta, mas você não sobrecarrega a tomada.</p>
+
+<p class="mrefs"><a class="mref" data-p="217">Manual&nbsp;·&nbsp;p.&nbsp;217<em> · Central de energia</em></a></p>
+</div></details>
+
+<details><summary>Proteção da autonomia (reserva mínima)</summary><div class="body">
+<ol class="passos">
+<li>Abra o <b>computador de bordo</b>.</li>
+<li>Toque em <b>Proteção da autonomia</b>.</li>
+<li>Defina a autonomia mínima que o carro deve preservar (somando elétrico + combustão) — abaixo disso ele não fornece energia externa.</li>
+</ol>
+
+<p class="mrefs"><a class="mref" data-p="219">Manual&nbsp;·&nbsp;p.&nbsp;219<em> · Fonte de energia externa</em></a></p>
+</div></details>
+
+<details><summary>Forçar recarga da bateria com o motor</summary><div class="body">
+<ol class="passos">
+<li>Com o carro em <b>READY</b> e em <b>P</b>, abra o <b>computador de bordo</b> (ou Centro de Energia › Conservação e Recarga › Recarga a Combustível).</li>
+<li>Ative <b>Forçar carregamento</b>.</li>
+<li>O motor a combustão liga e passa a recarregar a bateria pelo gerador.</li>
+</ol>
+<div class="aviso w"><span class="i">!</span><span>Use em ambiente ventilado — o motor fica funcionando parado.</span></div>
+
+<p class="mrefs"><a class="mref" data-p="218">Manual&nbsp;·&nbsp;p.&nbsp;218<em> · Conservação e recarga de energia</em></a></p>
+</div></details>
+
+<details><summary>Gerenciamento energético (manter % de bateria)</summary><div class="body">
+<div class="aviso w"><span class="i">!</span><span>Só fica disponível com o carro no <b>modo Híbrido</b>. No modo elétrico puro, a opção aparece bloqueada.</span></div>
+<ol class="passos">
+<li>Coloque o carro em <b>modo Híbrido</b> (menu deslizante).</li>
+<li>Abra <b>Centro de Energia › Conservação e complementação de energia</b> (ou computador de bordo › Gerenciamento energético).</li>
+<li>Escolha o modo:</li>
+</ol>
+<table>
+<tr><td>Inteligente <span class="tag">Recomendado</span></td><td>O carro gerencia carga/descarga conforme seu uso. Ideal no dia a dia.</td></tr>
+<tr><td>Forçada (extrema)</td><td>O motor gera ativamente até o alvo. Mais ruído e consumo — só antes de acampar (V2L) ou de serras longas.</td></tr>
+</table>
+<ol class="passos" style="counter-reset:p 3">
+<li>Defina o <b>percentual-alvo</b> de bateria a preservar. O carro usa eletricidade até esse ponto e depois segura a carga.</li>
+</ol>
+
+<p class="mrefs"><a class="mref" data-p="218">Manual&nbsp;·&nbsp;p.&nbsp;218<em> · Conservação de energia</em></a></p>
+</div></details>
+
+<details><summary>Zerar a viagem automaticamente</summary><div class="body">
+<ol class="passos">
+<li>Abra o <b>computador de bordo › Quilometragem total</b>.</li>
+<li>Em <b>Viagem atual</b>, escolha quando zerar automaticamente:</li>
+</ol>
+<table>
+<tr><td>Ao reabastecer / recarregar</td><td>Qualquer abastecimento ou recarga zera o parcial.</td></tr>
+<tr><td>Ao estacionar</td><td>Zera a cada estacionamento.</td></tr>
+<tr><td>Manual</td><td>Você zera quando quiser.</td></tr>
+</table>
+</div></details>
+
+<details><summary>Ler os gráficos de consumo</summary><div class="body">
+<ol class="passos">
+<li>Abra o <b>computador de bordo</b> e vá aos <b>gráficos de consumo</b>.</li>
+<li>Alterne entre <b>consumo da bateria</b> e <b>consumo de combustível</b>.</li>
+<li>Escolha a janela: últimos <b>50 km</b> ou <b>100 km</b> — as médias mudam conforme a janela.</li>
+</ol>
+<p class="nota">No gráfico de combustível, barra "lá em cima" = trecho rodado em elétrico; barra baixa = motor a combustão trabalhando. Esses gráficos <b>não podem ser zerados</b> — seguem rolando mesmo após abastecer.</p>
+</div></details>
+
+<details><summary>Manutenção de temperatura da bateria e conforto de cabine</summary><div class="body">
+<ol class="passos">
+<li>Abra <b>Centro de Energia › Agendar uma viagem</b> (ou pelo computador de bordo).</li>
+<li>Ative <b>manutenção da temperatura da bateria</b> e/ou <b>conforto da cabine</b> e defina o horário da viagem.</li>
+<li>Com o carro plugado, perto do horário ele prepara bateria e ar-condicionado usando energia da rede.</li>
+</ol>
+<p class="nota">A climatização da bateria só atua em temperaturas extremas — no Brasil, raramente será necessária.</p>
+
+<p class="mrefs"><a class="mref" data-p="218">Manual&nbsp;·&nbsp;p.&nbsp;218<em> · Agendar uma viagem</em></a></p>
+</div></details>
+
+</div>
+</section>
+
+<!-- ========== 09 ========== -->
+<section class="mod" id="s9">
+<div class="sec-head"><span class="num">Seção 09</span><h2>Câmera 360°, GPS e apps</h2></div>
+<div class="grupo">
+
+<details><summary><svg class="cico"><use href="#i-cam"/></svg>Câmera 360° — uso básico</summary><div class="body">
+<ol class="passos">
+<li>Toque no ícone da <b>câmera</b> na barra inferior (ou engate <b>R</b>: abre sozinha).</li>
+<li>Toque nas miniaturas para trocar de vista: <b>frontal, traseira, rodas dianteiras, rodas traseiras</b>.</li>
+<li>Para sair, toque em <b>Sair</b> — acima de 15 km/h (ré) ou 30 km/h ela fecha sozinha.</li>
+</ol>
+
+<p class="mrefs"><a class="mref" data-p="180">Manual&nbsp;·&nbsp;p.&nbsp;180<em> · Sistema de visão panorâmica</em></a></p>
+</div></details>
+
+<details><summary>Câmera 360° — visão 3D girável</summary><div class="body">
+<ol class="passos">
+<li>Na tela da câmera, toque no botão <b>3D</b>.</li>
+<li>O carro vira um modelo virtual: <b>arraste com o dedo</b> para girar ao redor.</li>
+<li>Prefere ir direto a um ângulo? Toque em um dos <b>pontos pré-definidos</b> ao redor do modelo.</li>
+</ol>
+
+<p class="mrefs"><a class="mref" data-p="181">Manual&nbsp;·&nbsp;p.&nbsp;181<em> · Visão panorâmica</em></a></p>
+</div></details>
+
+<details><summary>Câmera 360° — janela flutuante (PiP)</summary><div class="body">
+<ol class="passos">
+<li>Na tela da câmera, ative o modo <b>picture-in-picture</b>.</li>
+<li>A câmera vira uma janela pequena — você pode seguir no GPS com ela ao lado.</li>
+<li>Toque na janelinha para <b>expandir</b> de volta à tela cheia.</li>
+</ol>
+</div></details>
+
+<details><summary>Câmera 360° — carro transparente e outros ajustes</summary><div class="body">
+<ol class="passos">
+<li>Na tela da câmera, toque em <b>Configurações</b>.</li>
+<li>Ative o que quiser:</li>
+</ol>
+<table>
+<tr><td>Modelo transparente</td><td>"Carro invisível" — mostra o chão sob o veículo.</td></tr>
+<tr><td>Direção ligada</td><td>Abre a câmera ao girar bastante o volante.</td></tr>
+<tr><td>Assistência em subidas</td><td>Ativa a câmera em terreno inclinado.</td></tr>
+<tr><td>Efeito 3D do ambiente</td><td>Visual 3D ao redor do carro.</td></tr>
+</table>
+
+<p class="mrefs"><a class="mref" data-p="181">Manual&nbsp;·&nbsp;p.&nbsp;181<em> · Visão panorâmica</em></a></p>
+</div></details>
+
+<details><summary><svg class="cico"><use href="#i-nav"/></svg>GPS embarcado — navegar</summary><div class="body">
+<p>Usa a internet 4G do próprio carro — não depende do celular — e mostra <b>trânsito em tempo real</b> (via verde = fluindo; amarela = lenta).</p>
+<ol class="passos">
+<li>Toque no app <b>Mapa</b> (lista de apps ou ícone de navegação da barra Dock).</li>
+<li>Toque em <b>Pesquisar destino</b> e digite; ou <b>arraste o mapa e toque</b> direto no ponto desejado.</li>
+<li>Toque em <b>Navegar</b>.</li>
+<li>Dica: cadastre <b>Casa</b> na tela principal do mapa para rota de um toque.</li>
+</ol>
+
+<p class="mrefs"><a class="mref" data-p="200">Manual&nbsp;·&nbsp;p.&nbsp;200<em> · Iniciar navegação</em></a><a class="mref" data-p="201">Manual&nbsp;·&nbsp;p.&nbsp;201<em> · Pesquisar destino</em></a></p>
+</div></details>
+
+<details><summary>Loja de aplicativos — baixar e atualizar</summary><div class="body">
+<ol class="passos">
+<li>Toque em <b>Aplicativos</b> na barra inferior.</li>
+<li>Abra a <b>Loja de aplicativos</b>.</li>
+<li>Toque em <b>Baixar</b> (ou <b>Atualizar</b>, quando houver selo de update — ex.: Spotify).</li>
+</ol>
+<p class="nota">Catálogo atual: Spotify, previsão do tempo, audiolivros, rádio online, notícias e um jogo. Usa a internet embarcada e tende a crescer via OTA.</p>
+
+<p class="mrefs"><a class="mref" data-p="210">Manual&nbsp;·&nbsp;p.&nbsp;210<em> · Aplicativos</em></a></p>
+</div></details>
+
+<details><summary>Galeria — fotos e vídeos do pen drive<span class="vbadge">vídeo</span></summary><div class="body">
+<ol class="passos">
+<li>Conecte o dispositivo USB na <b>porta multimídia dianteira</b>.</li>
+<li>Abra <b>Aplicativos › Galeria</b> — fotos e vídeos aparecem direto na tela.</li>
+<li>Na galeria você pode <b>favoritar</b>, <b>definir como papel de parede</b>, <b>editar</b> ou <b>excluir</b> arquivos.</li>
+</ol>
+<a class="vlink" href="https://www.youtube.com/watch?v=fYia-9UpmTQ" target="_blank" rel="noopener">
+<span class="play">▶</span><span><span class="tt">Personalização de Tema e Galeria</span><br><span class="st">Vídeo oficial Geely Brasil · nº 3</span></span><span class="go">›</span></a>
+
+<p class="mrefs"><a class="mref" data-p="209">Manual&nbsp;·&nbsp;p.&nbsp;209<em> · Galeria</em></a></p>
+</div></details>
+
+</div>
+</section>
+
+<!-- ========== 10 ========== -->
+<section class="mod" id="s10">
+<div class="sec-head"><span class="num">Seção 10</span><h2>Modos Repouso e Acampamento</h2>
+<p>Cenários prontos para ficar no carro parado. Exigem câmbio em P.</p></div>
+<figure class="sbanner"><img src="https://www.datocms-assets.com/185491/1766546010-interior-panoramic-sky-view.jpg?auto=format&w=900" alt="" loading="lazy" onerror="this.style.display='none'"><figcaption>Conforto</figcaption></figure>
+<div class="grupo">
+
+<details><summary><svg class="cico"><use href="#i-moon"/></svg>Ativar o modo Repouso (soneca a bordo)<span class="vbadge">vídeo</span></summary><div class="body">
+<ol class="passos">
+<li>Estacione e engate <b>P</b> (sem isso, o modo não ativa).</li>
+<li>Na <b>lista de aplicativos</b>, toque em <b>Modo repouso</b> (ou pelo menu deslizante).</li>
+<li>Use as <b>setas laterais</b> para alternar entre os ambientes: chuva, mar, floresta…</li>
+<li><b>Deslize o controle</b> para escolher o tempo de execução.</li>
+<li>Toque em <b>"Faça uma pausa"</b>: o carro fecha o teto solar e <b>reclina o banco do motorista</b> automaticamente.</li>
+<li>Quer silêncio? Use o botão <b>Silenciar</b> para desligar só o áudio temático.</li>
+<li>Para sair, toque em <b>Encerrar modo de repouso</b> — banco e teto voltam sozinhos à posição anterior.</li>
+</ol>
+<div class="aviso w"><span class="i">!</span><span>Antes de ativar, confira que <b>não há passageiros ou objetos no banco traseiro</b> — o banco do motorista reclina bastante.</span></div>
+<a class="vlink" href="https://www.youtube.com/watch?v=atRp-SdIoKY" target="_blank" rel="noopener">
+<span class="play">▶</span><span><span class="tt">Espaço de Descanso</span><br><span class="st">Vídeo oficial Geely Brasil · nº 4</span></span><span class="go">›</span></a>
+
+<p class="mrefs"><a class="mref" data-p="211">Manual&nbsp;·&nbsp;p.&nbsp;211<em> · Espaço de descanso</em></a></p>
+</div></details>
+
+<details><summary><svg class="cico"><use href="#i-tent"/></svg>Ativar o modo Acampamento (energia para fora)</summary><div class="body">
+<ol class="passos">
+<li>Estacione, engate <b>P</b> e toque em <b>Acampamento</b> no menu deslizante.</li>
+<li>O carro avisa: permanecerá ligado <b>até a bateria chegar a 20%</b> — daí em diante o motor a combustão entra para gerar energia.</li>
+<li>O sistema <b>V2L</b> é ativado: encaixe o <b>adaptador</b> na porta de carregamento AC.</li>
+<li>Ligue no adaptador o que precisar de tomada comum (230 V): TV, geladeira portátil, iluminação…</li>
+</ol>
+<div class="aviso g"><span class="i">✓</span><span>Indo acampar? Na véspera, use a <b>conservação Forçada</b> (Seção 08) para chegar com a bateria cheia.</span></div>
+
+<p class="mrefs"><a class="mref" data-p="219">Manual&nbsp;·&nbsp;p.&nbsp;219<em> · Fonte de energia externa</em></a></p>
+</div></details>
+
+<details><summary>Conforto de estacionamento (ar ligado com você fora)<span class="vbadge">vídeo</span></summary><div class="body">
+<p>Mantém sistemas ativos com o carro estacionado — útil aguardando passageiros ou permanecendo pouco tempo no veículo.</p>
+<ol class="passos">
+<li>Abra <b>Configurações do veículo › Controles</b>.</li>
+<li>Role a lista até <b>Modo estacionamento</b> e ative.</li>
+<li>Selecione o <b>tempo desejado</b> de funcionamento.</li>
+</ol>
+<ul class="pts">
+<li>Ao travar com a função ativa, o carro fica trancado <b>sem armar o alarme</b>.</li>
+<li>Encerra sozinho se a bateria atingir o limite mínimo de proteção ou se a <b>posição do câmbio for alterada</b>.</li>
+<li>Use com consciência — consome energia do veículo.</li>
+</ul>
+<a class="vlink" href="https://www.youtube.com/watch?v=37k5DqQtUZg" target="_blank" rel="noopener">
+<span class="play">▶</span><span><span class="tt">Conforto de Estacionamento</span><br><span class="st">Vídeo oficial Geely Brasil · nº 8</span></span><span class="go">›</span></a>
+</div></details>
+
+</div>
+</section>
+
+<!-- ========== 11 ========== -->
+<section class="mod" id="s11">
+<div class="sec-head"><span class="num">Seção 11</span><h2>Celular, som e conectividade</h2></div>
+<figure class="sbanner"><img src="https://www.datocms-assets.com/185491/1766546790-experience-ota-updates.jpg?auto=format&w=900" alt="" loading="lazy" onerror="this.style.display='none'"><figcaption>Conectividade</figcaption></figure>
+<div class="grupo">
+
+<details><summary><svg class="cico"><use href="#i-bt"/></svg>Parear o celular por Bluetooth</summary><div class="body">
+<ol class="passos">
+<li>Abra <b>Configurações do veículo › CONECTAR › Dispositivos</b>.</li>
+<li>Ative o Bluetooth do carro e o do celular.</li>
+<li>Selecione seu telefone na lista e confirme a notificação no aparelho.</li>
+<li><b>iPhone:</b> confirme <b>Sincronizar contatos</b>. Não vieram? Desfaça o pareamento e refaça.</li>
+</ol>
+
+<p class="mrefs"><a class="mref" data-p="197">Manual&nbsp;·&nbsp;p.&nbsp;197<em> · Dispositivos (CONECTAR)</em></a></p>
+</div></details>
+
+<details><summary><svg class="cico"><use href="#i-phone"/></svg>Apple CarPlay — conectar e desconectar<span class="vbadge">vídeo</span></summary><div class="body">
+<p>Compatível com <b>iPhone iOS 14 ou superior</b>, por conexão <b>sem fio via Bluetooth</b> (ou cabo USB).</p>
+<ol class="passos">
+<li>Faça o pareamento Bluetooth (cartão acima) — a projeção conecta automaticamente.</li>
+<li>Os apps compatíveis aparecem na tela do carro: navegação, chamadas, mensagens e música integrados.</li>
+<li>Para sair momentaneamente: botão <b>Home</b> da barra inferior; volte pelo ícone do CarPlay no topo.</li>
+<li>Para <b>desativar de vez</b>: desligue o Wi-Fi ou o Bluetooth do iPhone, ou selecione outro dispositivo na lista.</li>
+</ol>
+<a class="vlink" href="https://www.youtube.com/watch?v=hiwGKtRKjG4" target="_blank" rel="noopener">
+<span class="play">▶</span><span><span class="tt">Apple CarPlay</span><br><span class="st">Vídeo oficial Geely Brasil · nº 2</span></span><span class="go">›</span></a>
+
+<p class="mrefs"><a class="mref" data-p="208">Manual&nbsp;·&nbsp;p.&nbsp;208<em> · Apple CarPlay</em></a></p>
+</div></details>
+
+<details><summary>Android Auto — conectar sem fio<span class="vbadge">vídeo</span></summary><div class="body">
+<ol class="passos">
+<li>Abra o <b>menu principal de aplicativos</b> e toque no ícone do <b>Android Auto</b>.</li>
+<li>Toque em <b>Conexão</b> para ativar a busca por Bluetooth (deixe o Bluetooth do celular ativado e visível).</li>
+<li>Quando seu aparelho aparecer na lista, <b>selecione-o</b>.</li>
+<li>Confirme o emparelhamento <b>nos dois</b>: na multimídia, toque em <b>Emparelhar</b>; no celular, aceite a solicitação.</li>
+<li>Pronto — Android Auto sem fio ativo, com música (Spotify) dividindo a tela com a navegação.</li>
+</ol>
+<p class="nota">Com fio também funciona: conecte o cabo na USB multimídia dianteira.</p>
+<a class="vlink" href="https://www.youtube.com/watch?v=uyFm0RJdAUs" target="_blank" rel="noopener">
+<span class="play">▶</span><span><span class="tt">Android Auto</span><br><span class="st">Vídeo oficial Geely Brasil · nº 16</span></span><span class="go">›</span></a>
+</div></details>
+
+<details><summary>Usar o celular só como áudio (sem projeção)</summary><div class="body">
+<ol class="passos">
+<li>Toque no <b>ícone de dispositivos</b> na barra superior.</li>
+<li>Toque no seu telefone na lista.</li>
+<li>Escolha usá-lo como <b>telefone/multimídia</b> (fonte de áudio + viva-voz). A projeção desconecta na hora — e reconecta pelo mesmo caminho.</li>
+</ol>
+
+<p class="mrefs"><a class="mref" data-p="197">Manual&nbsp;·&nbsp;p.&nbsp;197<em> · Dispositivos (CONECTAR)</em></a></p>
+</div></details>
+
+<details><summary>Carregador por indução</summary><div class="body">
+<ol class="passos">
+<li>Deite o celular (padrão Qi, 15 W) na base do console central, com a bobina centralizada.</li>
+<li>Confira o <b>ícone de carregamento</b> na barra superior da tela.</li>
+<li>Ligar/desligar a função: menu deslizante (atalho) ou <b>Configurações › Controle do veículo › Expandir › Carregamento sem fio</b>.</li>
+</ol>
+<div class="aviso d"><span class="i">!</span><span>Nunca deixe a <b>chave inteligente</b>, cartões NFC ou objetos metálicos na base — atrapalha a partida e pode danificar cartões.</span></div>
+
+<p class="mrefs"><a class="mref" data-p="96">Manual&nbsp;·&nbsp;p.&nbsp;96<em> · Carregamento sem fio</em></a></p>
+</div></details>
+
+<details><summary>Telefonar e atender</summary><div class="body">
+<ul class="pts">
+<li><b>Atender:</b> botão de seleção <b>direito</b> do volante (ou toque na tela).</li>
+<li><b>Desligar/recusar:</b> botão <b>esquerdo</b> do volante.</li>
+<li><b>Discar:</b> app Telefone → teclado ou lista de contatos sincronizada.</li>
+</ul>
+
+<p class="mrefs"><a class="mref" data-p="204">Manual&nbsp;·&nbsp;p.&nbsp;204<em> · Discagem</em></a><a class="mref" data-p="205">Manual&nbsp;·&nbsp;p.&nbsp;205<em> · Atender e desligar</em></a></p>
+</div></details>
+
+<details><summary><svg class="cico"><use href="#i-speaker"/></svg>Som: surround, apoio de cabeça inteligente e equalizador</summary><div class="body">
+<ol class="passos">
+<li>Abra <b>Configurações do veículo › Configurações de som</b> (há atalho também no menu deslizante).</li>
+<li>Ajuste:</li>
+</ol>
+<table>
+<tr><td>Som surround</td><td>Campo sonoro mais envolvente.</td></tr>
+<tr><td>Distribuição do som</td><td>Direciona o "palco" para regiões do carro.</td></tr>
+<tr><td>Apoio de cabeça inteligente</td><td>No viva-voz, a ligação toca <b>só no encosto do motorista</b> — os passageiros seguem com a música.</td></tr>
+<tr><td>Equalizador</td><td>3 bandas de ajuste.</td></tr>
+</table>
+
+<p class="mrefs"><a class="mref" data-p="194">Manual&nbsp;·&nbsp;p.&nbsp;194<em> · Configurações de som</em></a></p>
+</div></details>
+
+<details><summary><svg class="cico"><use href="#i-wifi"/></svg>Conectar o carro a uma rede Wi-Fi</summary><div class="body">
+<ol class="passos">
+<li>Abra <b>Configurações do veículo › Conectividade › Wi-Fi</b>.</li>
+<li>Ative e selecione a rede (residencial ou hotspot do celular) — essencial para as atualizações OTA.</li>
+</ol>
+
+<p class="mrefs"><a class="mref" data-p="196">Manual&nbsp;·&nbsp;p.&nbsp;196<em> · CONECTAR</em></a></p>
+</div></details>
+
+<details><summary><svg class="cico"><use href="#i-ota"/></svg>Atualização de software OTA<span class="vbadge">vídeo</span></summary><div class="body">
+<p>O software do carro se atualiza <b>sem ir à concessionária</b>:</p>
+<ol class="passos">
+<li>Garanta internet estável: <b>Configurações › Conectividade › Wi-Fi</b> (residencial ou hotspot).</li>
+<li>Quando houver atualização, um <b>pop-up</b> pede permissão para baixar. Aceite.</li>
+<li>Acompanhe o progresso em <b>Configurações do veículo › Meu veículo</b> — lá também estão as <b>notas da versão</b>.</li>
+<li>Após o download, toque em <b>Atualizar</b>: começa uma contagem regressiva com o tempo estimado.</li>
+<li>Deixe o carro <b>estacionado em P, com carga suficiente e travado</b> — durante a instalação ele fica temporariamente inacessível.</li>
+<li>Concluída a instalação, use normalmente.</li>
+</ol>
+<a class="vlink" href="https://www.youtube.com/watch?v=y39F4ou_yLY" target="_blank" rel="noopener">
+<span class="play">▶</span><span><span class="tt">Atualização OTA (Over The Air)</span><br><span class="st">Vídeo oficial Geely Brasil · nº 14</span></span><span class="go">›</span></a>
+
+<p class="mrefs"><a class="mref" data-p="197">Manual&nbsp;·&nbsp;p.&nbsp;197<em> · Meu veículo</em></a></p>
+</div></details>
+
+</div>
+</section>
+
+<!-- ========== 12 · COMANDOS DE VOZ ========== -->
+<section class="mod" id="s12">
+<div class="sec-head"><span class="num">Seção 12</span><h2>Comandos de voz "Olá, Geely"</h2>
+<p>Ative dizendo <b>"Olá, Geely"</b> ou pelo botão de voz no volante — e fale naturalmente.</p>
+<span class="contador">Catálogo deste guia: <b id="totalCmd">…</b> frases de exemplo</span>
+</div>
+
+<div class="intro">
+<b>Como este catálogo foi montado.</b> A Geely confirma "mais de 200 comandos em 10 idiomas", mas <b>não publica a lista oficial</b> — ela vive dentro do carro e cresce a cada atualização OTA. Este catálogo reúne as funções controláveis por voz confirmadas pelo manual e pela Geely, mais frases relatadas por proprietários. O sistema entende <b>linguagem natural</b>: "abra o vidro", "abaixa o vidro" e "estou com calor" chegam ao mesmo lugar.
+<span class="cam">Lista oficial e sempre atualizada do seu carro: tela multimídia<span class="s">›</span><b>Voz</b><span class="s">›</span><b>Mais habilidades de voz</b></span>
+</div>
+
+<div class="legenda">
+  <span><span class="dot o"></span>Confirmado (manual / Geely)</span>
+  <span><span class="dot r"></span>Relatado por proprietários / padrão FLYME</span>
+</div>
+
+<p class="sub-head">Começando</p>
+<div class="grupo">
+<details><summary>Ativar, cancelar e conversar<span class="badge o">CONFIRMADO</span></summary><div class="body">
+<ul class="cmds">
+<li>Olá, Geely<i>Palavra de ativação — ou aperte o botão de voz no volante</i></li>
+<li>Cancelar / Fechar<i>Encerra a interação</i></li>
+<li>Olá Geely, o que você sabe fazer?<i>O assistente apresenta as habilidades</i></li>
+</ul>
+<div class="aviso w"><span class="i">!</span><span><b>Dica de ouro:</b> depois de ativar, você pode emendar pedidos em sequência ("...e aumenta o volume") sem repetir "Olá Geely" enquanto a escuta estiver aberta. Ajuste o comportamento em Configurações › Voz.</span></div>
+
+<p class="mrefs"><a class="mref" data-p="193">Manual&nbsp;·&nbsp;p.&nbsp;193<em> · Introdução ao controle por voz</em></a></p>
+</div></details>
+</div>
+
+<p class="sub-head">Climatização</p>
+<div class="grupo">
+<details><summary>Ar-condicionado — ligar e ajustar<span class="badge o">CONFIRMADO</span></summary><div class="body">
+<ul class="cmds">
+<li>Ligue o ar-condicionado</li>
+<li>Desligue o ar-condicionado</li>
+<li>Coloque o ar em 22 graus</li>
+<li>Aumente a temperatura</li>
+<li>Diminua a temperatura</li>
+<li>Aumente a temperatura em 2 graus</li>
+<li>Temperatura no máximo</li>
+<li>Temperatura no mínimo</li>
+<li>Deixe a temperatura em 23 graus e meio<i>Aceita passos de 0,5 °C (15,5–28,5 °C)</i></li>
+<li>Estou com calor<i>O carro reduz a temperatura sozinho</i></li>
+<li>Estou com frio<i>Exemplo oficial da Geely — aumenta a temperatura</i></li>
+<li>Ative o modo automático do ar</li>
+<li>Ligue o modo ECO do ar-condicionado</li>
+<li>Resfriamento rápido<i>Modo de refrigeração extrema</i></li>
+<li>Aquecimento rápido</li>
+</ul>
+</div></details>
+
+<details><summary>Ventilador e circulação<span class="badge r">RELATADO</span></summary><div class="body">
+<ul class="cmds">
+<li>Aumente a ventilação</li>
+<li>Diminua a velocidade do ventilador</li>
+<li>Coloque o ventilador no nível 3</li>
+<li>Ative a circulação interna</li>
+<li>Ative a circulação externa<i>Entrada de ar fresco</i></li>
+<li>Direcione o ar para o rosto</li>
+<li>Direcione o ar para os pés</li>
+</ul>
+</div></details>
+
+<details><summary>Desembaçadores<span class="badge o">CONFIRMADO</span></summary><div class="body">
+<ul class="cmds">
+<li>Desembace o para-brisa</li>
+<li>Ligue o desembaçador dianteiro</li>
+<li>Ligue o desembaçador traseiro<i>Inclui os retrovisores externos</i></li>
+<li>Desligue o desembaçador</li>
+</ul>
+</div></details>
+
+<details><summary>Bancos — ventilação e aquecimento<span class="badge o">CONFIRMADO</span></summary><div class="body">
+<ul class="cmds">
+<li>Ligue a ventilação do meu banco</li>
+<li>Ligue a ventilação dos dois bancos</li>
+<li>Ventilação do banco no nível 2</li>
+<li>Desligue a ventilação do banco do passageiro</li>
+<li>Ligue o aquecimento do banco</li>
+<li>Aquecimento do banco no máximo</li>
+<li>Desligue o aquecimento dos bancos</li>
+</ul>
+<p class="nota">Ventilação e aquecimento não funcionam ao mesmo tempo no mesmo banco.</p>
+</div></details>
+</div>
+
+<p class="sub-head">Vidros e teto solar</p>
+<div class="grupo">
+<details><summary>Vidros<span class="badge o">CONFIRMADO</span></summary><div class="body">
+<ul class="cmds">
+<li>Abra o vidro do motorista</li>
+<li>Feche o vidro do motorista</li>
+<li>Abra todos os vidros</li>
+<li>Feche todos os vidros</li>
+<li>Abra o vidro do passageiro</li>
+<li>Feche o vidro do passageiro</li>
+<li>Abra o vidro traseiro esquerdo<i>O sistema entende cada vidro individualmente</i></li>
+<li>Abra os vidros traseiros</li>
+<li>Feche os vidros traseiros</li>
+<li>Abra os vidros trinta por cento</li>
+<li>Abra o vidro pela metade<i>Aceita frações e porcentagens</i></li>
+<li>Abra um pouco a janela para ventilar</li>
+</ul>
+</div></details>
+
+<details><summary>Teto solar e cortina (Max/Ultra)<span class="badge o">CONFIRMADO</span></summary><div class="body">
+<ul class="cmds">
+<li>Abra o teto solar</li>
+<li>Feche o teto solar</li>
+<li>Abra o teto solar pela metade</li>
+<li>Abra a cortina do teto</li>
+<li>Feche a cortina do teto solar</li>
+<li>Coloque o teto na posição de ventilação<i>Basculado</i></li>
+<li>Feche tudo<i>Vidros e teto de uma vez</i></li>
+</ul>
+</div></details>
+</div>
+
+<p class="sub-head">Portas, porta-malas e travas</p>
+<div class="grupo">
+<details><summary>Travas e porta-malas<span class="badge r">RELATADO</span></summary><div class="body">
+<ul class="cmds">
+<li>Trave as portas</li>
+<li>Destrave as portas</li>
+<li>Destrave só a porta do motorista</li>
+<li>Abra a tampa do tanque<i>Mesma função do botão da barra inferior</i></li>
+<li>Abra o porta-malas<i>Porta-malas elétrico (Max/Ultra); carro parado</i></li>
+<li>Feche o porta-malas</li>
+<li>Trave o porta-malas</li>
+</ul>
+<p class="nota">Por segurança, comandos de abertura funcionam com o carro parado. As mesmas funções existem no app Geely, remotamente.</p>
+</div></details>
+
+<details><summary>Retrovisores e volante<span class="badge r">RELATADO</span></summary><div class="body">
+<ul class="cmds">
+<li>Recolha os retrovisores</li>
+<li>Abra os retrovisores</li>
+<li>Ligue o aquecimento do volante<i>Se equipado</i></li>
+</ul>
+</div></details>
+</div>
+
+<p class="sub-head">Música e mídia</p>
+<div class="grupo">
+<details><summary>Reprodução<span class="badge o">CONFIRMADO</span></summary><div class="body">
+<ul class="cmds">
+<li>Toque uma música</li>
+<li>Toque [nome da música / artista]<i>No app ativo, ex.: Spotify</i></li>
+<li>Pausar a música</li>
+<li>Continuar a música</li>
+<li>Próxima música</li>
+<li>Música anterior</li>
+<li>Repita essa música</li>
+<li>Modo aleatório</li>
+<li>Toque a playlist [nome]<i>No app de streaming ativo</i></li>
+<li>Parar a reprodução</li>
+<li>Que música é essa?<i>Mostra a faixa em reprodução</i></li>
+</ul>
+</div></details>
+
+<details><summary>Fontes de áudio<span class="badge r">RELATADO</span></summary><div class="body">
+<ul class="cmds">
+<li>Abra o Spotify</li>
+<li>Abra o rádio</li>
+<li>Sintonize a rádio 89,1 FM</li>
+<li>Toque música pelo Bluetooth</li>
+<li>Mude a fonte de áudio</li>
+<li>Abra o rádio online</li>
+<li>Abra o audiolivro</li>
+</ul>
+</div></details>
+
+<details><summary>Volume e som<span class="badge o">CONFIRMADO</span></summary><div class="body">
+<ul class="cmds">
+<li>Aumente o volume</li>
+<li>Diminua o volume</li>
+<li>Volume no máximo</li>
+<li>Volume em 50%</li>
+<li>Mudo / Sem som</li>
+<li>Ative o som</li>
+<li>Diminua o volume da navegação<i>Volumes independentes por tipo</i></li>
+<li>Diminua o volume da sua voz<i>Volume do próprio assistente</i></li>
+<li>Ative o som surround<i>Som espacial</i></li>
+</ul>
+</div></details>
+</div>
+
+<p class="sub-head">Telefone</p>
+<div class="grupo">
+<details><summary>Ligações<span class="badge o">CONFIRMADO</span></summary><div class="body">
+<ul class="cmds">
+<li>Ligue para [nome do contato]<i>Contatos sincronizados via Bluetooth</i></li>
+<li>Ligue para o número [dígitos]</li>
+<li>Atender<i>Ou botão direito do volante</i></li>
+<li>Recusar / Desligar<i>Ou botão esquerdo do volante</i></li>
+<li>Abra o telefone</li>
+<li>Mostre as chamadas recentes</li>
+<li>Abra os contatos</li>
+<li>Rediscar</li>
+</ul>
+<p class="nota">Com CarPlay/Android Auto ativos, ligações, mensagens e música também respondem à Siri / Google Assistente pelo botão de voz (pressão longa).</p>
+</div></details>
+</div>
+
+<p class="sub-head">Navegação</p>
+<div class="grupo">
+<details><summary>Rotas e destinos<span class="badge o">CONFIRMADO</span></summary><div class="body">
+<ul class="cmds">
+<li>Leve-me para casa<i>Exemplo oficial — cadastre "Casa" no app de mapa</i></li>
+<li>Navegue até [endereço]</li>
+<li>Leve-me ao [nome do lugar]</li>
+<li>Navegue até o trabalho</li>
+<li>Cancelar a navegação</li>
+<li>Qual é o caminho mais rápido?</li>
+<li>Quanto tempo falta para chegar?</li>
+<li>Qual a distância até o destino?</li>
+<li>Adicione uma parada no caminho</li>
+<li>Evite pedágios</li>
+<li>Mostre a rota completa</li>
+</ul>
+</div></details>
+
+<details><summary>Buscar no caminho<span class="badge o">CONFIRMADO</span></summary><div class="body">
+<ul class="cmds">
+<li>Encontre um posto de combustível próximo</li>
+<li>Encontre um posto de carregamento<i>Eletropostos no trajeto</i></li>
+<li>Procure um restaurante perto daqui</li>
+<li>Encontre um estacionamento</li>
+<li>Procure uma farmácia próxima</li>
+<li>Encontre um shopping</li>
+</ul>
+</div></details>
+
+<details><summary>Mapa<span class="badge r">RELATADO</span></summary><div class="body">
+<ul class="cmds">
+<li>Abra o mapa</li>
+<li>Aumente o zoom</li>
+<li>Diminua o zoom</li>
+<li>Como está o trânsito?</li>
+<li>Silencie as instruções de navegação</li>
+</ul>
+</div></details>
+</div>
+
+<p class="sub-head">Veículo e condução</p>
+<div class="grupo">
+<details><summary>Modos e funções de condução<span class="badge r">RELATADO</span></summary><div class="body">
+<ul class="cmds">
+<li>Mude para o modo elétrico</li>
+<li>Mude para o modo híbrido</li>
+<li>Ative o modo esportivo<i>Modo Potência</i></li>
+<li>Aumente a regeneração de energia</li>
+<li>Coloque a regeneração no automático</li>
+<li>Ative o Auto Hold</li>
+</ul>
+<p class="nota">Mudanças que afetam a dinâmica podem pedir confirmação na tela, por segurança.</p>
+</div></details>
+
+<details><summary>Status do carro — perguntas<span class="badge o">CONFIRMADO</span></summary><div class="body">
+<ul class="cmds">
+<li>Quanto de bateria ainda tenho?</li>
+<li>Qual é a autonomia restante?</li>
+<li>Quanto combustível tem no tanque?</li>
+<li>Como está a pressão dos pneus?</li>
+<li>Qual é o consumo médio?</li>
+<li>Abra o computador de bordo</li>
+</ul>
+</div></details>
+
+<details><summary>Câmeras e estacionamento<span class="badge r">RELATADO</span></summary><div class="body">
+<ul class="cmds">
+<li>Abra a câmera 360</li>
+<li>Mostre a câmera traseira</li>
+<li>Mostre a câmera frontal</li>
+<li>Mostre a visão 3D</li>
+<li>Feche a câmera</li>
+</ul>
+</div></details>
+</div>
+
+<p class="sub-head">Iluminação, limpadores e HUD</p>
+<div class="grupo">
+<details><summary>Luzes internas e ambiente<span class="badge o">CONFIRMADO</span></summary><div class="body">
+<ul class="cmds">
+<li>Ligue a luz interna</li>
+<li>Apague a luz de leitura</li>
+<li>Apague todas as luzes internas</li>
+<li>Ligue a iluminação ambiente<i>Fita de LED do painel</i></li>
+<li>Mude a cor da luz ambiente para azul</li>
+<li>Deixe a luz ambiente no modo dinâmico</li>
+<li>Diminua o brilho da luz ambiente</li>
+</ul>
+</div></details>
+
+<details><summary>Faróis<span class="badge r">RELATADO</span></summary><div class="body">
+<ul class="cmds">
+<li>Ligue os faróis</li>
+<li>Coloque os faróis no automático</li>
+<li>Ligue a luz de neblina</li>
+</ul>
+<p class="nota">Alterações de farol podem exigir o gesto "arrastar para confirmar" na tela.</p>
+</div></details>
+
+<details><summary>Limpadores de para-brisa<span class="badge r">RELATADO</span></summary><div class="body">
+<ul class="cmds">
+<li>Ligue o limpador</li>
+<li>Desligue o limpador</li>
+<li>Aumente a velocidade do limpador</li>
+<li>Coloque o limpador no automático<i>Sensor de chuva (Max/Ultra)</i></li>
+<li>Acione o lavador do para-brisa<i>Esguicho + limpada</i></li>
+</ul>
+</div></details>
+
+<details><summary>Head-Up Display (Max/Ultra)<span class="badge r">RELATADO</span></summary><div class="body">
+<ul class="cmds">
+<li>Ligue o head-up display</li>
+<li>Desligue o HUD</li>
+<li>Aumente o brilho do HUD</li>
+<li>Ajuste a altura do HUD<i>Abre o ajuste na tela</i></li>
+</ul>
+</div></details>
+</div>
+
+<p class="sub-head">Tela e sistema</p>
+<div class="grupo">
+<details><summary>Tela, brilho e temas<span class="badge o">CONFIRMADO</span></summary><div class="body">
+<ul class="cmds">
+<li>Aumente o brilho da tela</li>
+<li>Diminua o brilho</li>
+<li>Ative o modo noturno<i>Tema escuro</i></li>
+<li>Ative o modo claro</li>
+<li>Troque o papel de parede</li>
+<li>Volte para a tela inicial</li>
+<li>Tire uma foto da tela<i>Captura, se disponível na versão de software</i></li>
+</ul>
+</div></details>
+
+<details><summary>Abrir aplicativos e configurações<span class="badge r">RELATADO</span></summary><div class="body">
+<ul class="cmds">
+<li>Abra as configurações do veículo</li>
+<li>Abra o CarPlay</li>
+<li>Abra o Android Auto</li>
+<li>Abra a galeria</li>
+<li>Abra a loja de aplicativos</li>
+<li>Abra o menu de aplicativos</li>
+<li>Abra o espaço de descanso<i>Modo repouso com sons ambientes</i></li>
+<li>Abra as configurações de som</li>
+<li>Ligue o carregador sem fio<i>Base por indução</i></li>
+</ul>
+</div></details>
+</div>
+
+<p class="sub-head">Energia e recarga</p>
+<div class="grupo">
+<details><summary>Recarga e conforto programado<span class="badge r">RELATADO</span></summary><div class="body">
+<ul class="cmds">
+<li>Abra a central de energia</li>
+<li>Qual é o nível de carga da bateria?</li>
+<li>Quanto tempo falta para terminar a recarga?</li>
+<li>Encerrar o carregamento<i>Destrave o carro antes de retirar o plugue</i></li>
+<li>Abra o carregamento agendado</li>
+<li>Ative o modo repouso<i>Requer câmbio em P</i></li>
+<li>Ative o modo acampamento<i>Requer câmbio em P — ativa o V2L</i></li>
+</ul>
+</div></details>
+</div>
+
+<p class="sub-head">Informações e assistente</p>
+<div class="grupo">
+<details><summary>Perguntas gerais<span class="badge o">CONFIRMADO</span></summary><div class="body">
+<ul class="cmds">
+<li>Qual é a previsão do tempo para amanhã em São Paulo?<i>Exemplo oficial da Geely</i></li>
+<li>Como está o tempo agora?</li>
+<li>Vai chover hoje?</li>
+<li>Vai chover amanhã?</li>
+<li>Qual é a temperatura lá fora?</li>
+<li>Qual é a temperatura dentro do carro?</li>
+<li>Que horas são?</li>
+<li>Que dia é hoje?</li>
+<li>Conte uma piada</li>
+</ul>
+</div></details>
+
+<details><summary>Configurar o próprio assistente<span class="badge o">CONFIRMADO</span></summary><div class="body">
+<ul class="cmds">
+<li>Abra as configurações de voz</li>
+<li>Mostre mais habilidades de voz<i>Abre o catálogo oficial completo do carro</i></li>
+</ul>
+<p class="nota">Em Configurações › Voz você ajusta ativação por palavra-chave, escuta contínua, personalização e privacidade — e pode desligar o "Olá Geely" se preferir usar só o botão do volante.</p>
+</div></details>
+</div>
+
+<div class="intro" style="margin-top:22px">
+<b>Três regras que valem para tudo.</b><br><br>
+<b>1 · Fale como você falaria com uma pessoa.</b> O reconhecimento é de linguagem natural: "tô com calor", "abaixa um pouco o vidro" e "coloca uma música animada" funcionam sem fórmula decorada.<br><br>
+<b>2 · Seja específico quando importar.</b> "Abra o vidro" age no lado do motorista; "abra o vidro do passageiro traseiro direito" age exatamente lá. O microfone identifica de onde veio a voz.<br><br>
+<b>3 · O catálogo do SEU carro é a referência final.</b> Cada OTA amplia a lista — o que não funcionar hoje pode funcionar após a próxima atualização. Confira sempre em <b>Voz › Mais habilidades de voz</b>.
+</div>
+</section>
+
+<!-- ========== 13 ========== -->
+<section class="mod" id="s13">
+<div class="sec-head"><span class="num">Seção 13</span><h2>Ar-condicionado</h2></div>
+<figure class="sbanner"><img src="https://www.datocms-assets.com/185491/1766546091-interior-premium-materials.jpg?auto=format&w=900" alt="" loading="lazy" onerror="this.style.display='none'"><figcaption>Interior</figcaption></figure>
+<div class="grupo">
+
+<details><summary><svg class="cico"><use href="#i-fan"/></svg>Uso básico — deixe no AUTO<span class="vbadge">vídeo</span></summary><div class="body">
+<ol class="passos">
+<li>Toque em <b>Climatização</b> na barra inferior.</li>
+<li><b>Deslize o controle de temperatura</b> para cima/baixo até a condição desejada (15,5 °C a 28,5 °C, passos de 0,5).</li>
+<li>Toque na <b>barra de intensidade</b> para ajustar a velocidade do ventilador.</li>
+<li>Botão <b>A/C</b> liga/desliga a refrigeração; no modo <b>AUTO</b>, o carro gerencia ventilação, recirculação e refrigeração sozinho.</li>
+</ol>
+<div class="aviso w"><span class="i">!</span><span>Ao alterar parâmetros manualmente, o sistema pode <b>sair do modo AUTO</b> automaticamente. Modos de resfriamento/aquecimento rápido <b>aumentam o consumo</b> — use pontualmente.</span></div>
+<a class="vlink" href="https://www.youtube.com/watch?v=zn-h_8f4uk4" target="_blank" rel="noopener">
+<span class="play">▶</span><span><span class="tt">Sistema de Ar-Condicionado</span><br><span class="st">Vídeo oficial Geely Brasil · nº 5</span></span><span class="go">›</span></a>
+
+<p class="mrefs"><a class="mref" data-p="183">Manual&nbsp;·&nbsp;p.&nbsp;183<em> · Sistema de controle do ar-condicionado</em></a></p>
+</div></details>
+
+<details><summary>Distribuição do ar e circulação</summary><div class="body">
+<ul class="pts">
+<li><b>Distribuição:</b> rosto, pés ou para-brisa — de forma <b>individual ou combinada</b>.</li>
+<li><b>Circulação:</b> alterne entre interna, externa ou automática, conforme o ambiente.</li>
+<li><b>ECO:</b> prioriza a eficiência energética, reduzindo o consumo da climatização.</li>
+</ul>
+
+<p class="mrefs"><a class="mref" data-p="188">Manual&nbsp;·&nbsp;p.&nbsp;188<em> · Ajuste das saídas de ar</em></a></p>
+</div></details>
+
+<details><summary>Painel físico no console de piso</summary><div class="body">
+<p>Além da tela, o EM-i tem um <b>painel analógico no console</b> com controles diretos:</p>
+<ul class="pts">
+<li>Velocidade do ventilador.</li>
+<li>Temperatura do modo AUTO.</li>
+<li>Desembaçamento rápido.</li>
+<li>Ligar/desligar o ar-condicionado.</li>
+<li>Alternar circulação interna/externa.</li>
+</ul>
+<p class="nota">Mantenha a <b>área do sensor limpa</b> — obstruções alteram o desempenho do sistema.</p>
+
+<p class="mrefs"><a class="mref" data-p="183">Manual&nbsp;·&nbsp;p.&nbsp;183<em> · Painel de controle do console</em></a></p>
+</div></details>
+
+<details><summary>Atenção: não é dual zone</summary><div class="body">
+<div class="aviso w"><span class="i">!</span><span>A tela mostra temperatura "do motorista" e "do passageiro", mas ao mudar um lado <b>o outro muda junto</b>. São duas marcações da mesma temperatura.</span></div>
+</div></details>
+
+<details><summary><svg class="cico"><use href="#i-defrost"/></svg>Desembaçar o para-brisa</summary><div class="body">
+<ol class="passos">
+<li>No painel do ar, toque no botão de <b>desembaçamento dianteiro</b>.</li>
+<li>O sistema ajusta ventilação e refrigeração automaticamente para melhorar a visibilidade.</li>
+<li><b>Não desligue o A/C durante o desembaçamento</b> — piora o desempenho.</li>
+<li><b>Vidro traseiro e retrovisores:</b> botão próprio de desembaçamento elétrico (desliga sozinho depois de um tempo).</li>
+</ol>
+
+<p class="mrefs"><a class="mref" data-p="64">Manual&nbsp;·&nbsp;p.&nbsp;64<em> · Desembaçamento dos retrovisores/vidro traseiro</em></a></p>
+</div></details>
+
+<details><summary>Ventilação dos bancos (Max/Ultra)</summary><div class="body">
+<ol class="passos">
+<li>No painel do ar, toque no <b>botão do banco</b>.</li>
+<li>Escolha motorista ou passageiro e o nível: <b>1, 2, 3</b> ou automático.</li>
+<li>Dica: coloque a ventilação do banco como <b>atalho do menu deslizante</b> (Seção 06).</li>
+</ol>
+<p class="nota">Ventilação e aquecimento não funcionam juntos no mesmo banco.</p>
+
+<p class="mrefs"><a class="mref" data-p="102">Manual&nbsp;·&nbsp;p.&nbsp;102<em> · Ventilação dos assentos dianteiros</em></a></p>
+</div></details>
+
+<details><summary>Ventilador ligado com o carro trancado?</summary><div class="body">
+<p>É a <b>ventilação inteligente</b>: reduz umidade e odores do evaporador após o desligamento. Ruídos temporários após desligar o carro também são normais.</p>
+<span class="cam">Ativar: <b>Ar-condicionado</b><span class="s">›</span><b>Configurações</b><span class="s">›</span><b>Ventilação inteligente</b></span>
+
+<p class="mrefs"><a class="mref" data-p="189">Manual&nbsp;·&nbsp;p.&nbsp;189<em> · Configurações de ar-condicionado</em></a></p>
+</div></details>
+
+</div>
+</section>
+
+<!-- ========== 14 ========== -->
+<section class="mod" id="s14">
+<div class="sec-head"><span class="num">Seção 14</span><h2>Recarga elétrica</h2></div>
+<figure class="sbanner"><img src="https://www.datocms-assets.com/185491/1766546687-experience-v2l-and-v2v.jpg?auto=format&w=900" alt="" loading="lazy" onerror="this.style.display='none'"><figcaption>Energia · V2L</figcaption></figure>
+<div class="grupo">
+
+<details><summary><svg class="cico"><use href="#i-plug"/></svg>Carregar em casa / wallbox (AC)</summary><div class="body">
+<ol class="passos">
+<li>Estacione e engate <b>P</b>.</li>
+<li>Pressione a <b>área esquerda</b> da tampa da porta de carregamento — ela salta.</li>
+<li>Remova a capa protetora <b>AC</b>.</li>
+<li>Aperte o botão do plugue e encaixe até o fim.</li>
+<li>Ao terminar: <b>destrave o carro primeiro</b>, depois puxe o plugue.</li>
+<li>Recoloque a capa e feche a tampa.</li>
+</ol>
+<p class="nota">O carregador de bordo rende melhor em wallbox de <b>7 kW</b> (ou 22 kW+); estações de 11 kW reduzem a potência. Lembre da dica Geely: <b>recargas curtas e frequentes</b> mantêm a condução no elétrico.</p>
+
+<p class="mrefs"><a class="mref" data-p="214">Manual&nbsp;·&nbsp;p.&nbsp;214<em> · Operação de carregamento</em></a></p>
+</div></details>
+
+<details><summary><svg class="cico"><use href="#i-bolt"/></svg>Carregamento rápido (DC)</summary><div class="body">
+<p>Mesmo procedimento, na porta <b>DC</b> (remova todas as capas). Finalize sempre pelo totem antes de desconectar.</p>
+<table>
+<tr><th>Versão</th><th>AC 25→100%</th><th>DC 30→80%</th></tr>
+<tr><td>Pro/Max — 18,4 kWh</td><td>~3,0 h (6,6 kW)</td><td>~20 min (30 kW)</td></tr>
+<tr><td>Ultra — 29,8 kWh</td><td>~4,6 h</td><td>~16 min (60 kW)</td></tr>
+</table>
+
+<p class="mrefs"><a class="mref" data-p="214">Manual&nbsp;·&nbsp;p.&nbsp;214<em> · Operação de carregamento</em></a></p>
+</div></details>
+
+<details><summary>O que significa cada cor da luz</summary><div class="body">
+<table>
+<tr><td><span class="led" style="background:#c7c7cc"></span>Branca</td><td>Tampa aberta, carga não iniciada</td></tr>
+<tr><td><span class="led" style="background:#34c759"></span>Verde piscando</td><td><b>Carregando</b></td></tr>
+<tr><td><span class="led" style="background:#34c759"></span>Verde fixa</td><td>Carga completa</td></tr>
+<tr><td><span class="led" style="background:#0a84ff"></span>Azul</td><td>Recarga agendada</td></tr>
+<tr><td><span class="led" style="background:#0a84ff"></span>Azul piscando</td><td>Descarregando (V2L)</td></tr>
+<tr><td><span class="led" style="background:#ff9f0a"></span>Amarela</td><td>Aquecendo a bateria</td></tr>
+<tr><td><span class="led" style="background:#ff3b30"></span>Vermelha</td><td>Falha — interrompa e verifique</td></tr>
+</table>
+
+<p class="mrefs"><a class="mref" data-p="217">Manual&nbsp;·&nbsp;p.&nbsp;217<em> · Indicador de carregamento</em></a></p>
+</div></details>
+
+<details><summary>Agendar a recarga (tarifa mais barata)</summary><div class="body">
+<ol class="passos">
+<li>Abra <b>Central de energia › Carregamento agendado</b>.</li>
+<li>Defina <b>início e término</b> conforme sua tarifa (ou pelo app Geely, se configurado).</li>
+<li>Deixe plugado: a luz fica <b>azul</b> até o horário e a carga começa sozinha.</li>
+</ol>
+
+<p class="mrefs"><a class="mref" data-p="217">Manual&nbsp;·&nbsp;p.&nbsp;217<em> · Central de energia</em></a></p>
+</div></details>
+
+<details><summary>Usar o carro como tomada (V2L / V2V)</summary><div class="body">
+<ol class="passos">
+<li>Abra a porta de carregamento <b>AC</b>.</li>
+<li>Conecte o <b>adaptador de fonte de alimentação</b>.</li>
+<li>Na tela: <b>Centro de Energia › Fonte de energia externa</b>.</li>
+<li>Escolha <b>alimentar equipamento</b> (V2L, 230 V) ou <b>alimentar outro veículo</b> (V2V).</li>
+<li>Defina a quantidade de descarga e ative. Configure também a <b>proteção da autonomia</b> e a <b>partida do motor com baixa carga</b>.</li>
+</ol>
+<p class="nota">Com bateria muito baixa, o carro bloqueia a descarga para garantir a própria partida.</p>
+
+<p class="mrefs"><a class="mref" data-p="219">Manual&nbsp;·&nbsp;p.&nbsp;219<em> · Fonte de energia externa</em></a></p>
+</div></details>
+
+<details><summary>Boas práticas da bateria (LFP)</summary><div class="body">
+<ul class="pts">
+<li>Carregue a <b>100% pelo menos uma vez por semana</b> — calibra o indicador de carga.</li>
+<li>Mantenha a bateria <b>sempre carregada, mesmo com recargas curtas</b> (recomendação oficial Geely).</li>
+<li>Tempo maior de recarga em dias muito quentes/frios é normal (o sistema climatiza a bateria).</li>
+<li>Nunca desconecte antes de a carga parar, nem com mãos molhadas.</li>
+</ul>
+
+<p class="mrefs"><a class="mref" data-p="213">Manual&nbsp;·&nbsp;p.&nbsp;213<em> · Precauções de carregamento</em></a><a class="mref" data-p="231">Manual&nbsp;·&nbsp;p.&nbsp;231<em> · Bateria de energia</em></a></p>
+</div></details>
+
+</div>
+</section>
+
+<!-- ========== 15 ========== -->
+<section class="mod" id="s15">
+<div class="sec-head"><span class="num">Seção 15</span><h2>Abastecer gasolina</h2></div>
+<div class="grupo">
+
+<details><summary><svg class="cico"><use href="#i-fuel"/></svg>Passo a passo do abastecimento</summary><div class="body">
+<p>Bocal na <b>traseira esquerda</b> · tanque de <b>60 litros</b>.</p>
+<ol class="passos">
+<li>Carro <b>desligado</b> (fora do READY) e destravado.</li>
+<li>Toque no <b>último ícone da barra inferior</b> (tampa do tanque) — ou no menu deslizante.</li>
+<li>Pressione o <b>lado direito</b> da portinhola para abri-la.</li>
+<li>Gire a tampa interna no sentido <b>anti-horário</b> (apoie-a no suporte da portinhola).</li>
+<li>Abasteça e <b>pare no primeiro desarme</b> automático da bomba.</li>
+<li>Rosqueie até ouvir o <b>clique</b> e feche a portinhola.</li>
+</ol>
+<div class="aviso w"><span class="i">!</span><span>No autosserviço, toque no botão antiestático da bomba antes da pistola. Sem celular nem cigarro junto à bomba.</span></div>
+
+<p class="mrefs"><a class="mref" data-p="132">Manual&nbsp;·&nbsp;p.&nbsp;132<em> · Abastecimento de combustível</em></a></p>
+</div></details>
+
+</div>
+</section>
+
+<!-- ========== 16 ========== -->
+<section class="mod" id="s16">
+<div class="sec-head"><span class="num">Seção 16</span><h2>Emergências e estepe</h2></div>
+<div class="grupo">
+
+<details><summary><svg class="cico"><use href="#i-sos"/></svg>Botão SOS</summary><div class="body">
+<p>No console das <b>luzes internas dianteiras</b>. Pressione para acionar o sistema de resposta a emergências e falar por voz. Em colisão com airbag acionado, a chamada pode sair automaticamente.</p>
+
+<p class="mrefs"><a class="mref" data-p="249">Manual&nbsp;·&nbsp;p.&nbsp;249<em> · Resposta a emergências (eCall)</em></a></p>
+</div></details>
+
+<details><summary><svg class="cico"><use href="#i-tire"/></svg>Pneu sobressalente (estepe)<span class="vbadge">vídeo</span></summary><div class="body">
+<ol class="passos">
+<li>Abra o porta-malas e levante o <b>tapete do compartimento de carga</b>.</li>
+<li>Ali estão o <b>pneu sobressalente</b> e o <b>kit de ferramentas</b> para a troca.</li>
+</ol>
+<div class="aviso w"><span class="i">!</span><span>É um pneu <b>provisório</b>: velocidade máxima de <b>80 km/h</b> e apenas para deslocamentos curtos, até reparar ou substituir o pneu original.</span></div>
+<a class="vlink" href="https://www.youtube.com/watch?v=ruo0RdsP2OU" target="_blank" rel="noopener">
+<span class="play">▶</span><span><span class="tt">Pneu Sobressalente</span><br><span class="st">Vídeo oficial Geely Brasil · nº 18</span></span><span class="go">›</span></a>
+
+<p class="mrefs"><a class="mref" data-p="258">Manual&nbsp;·&nbsp;p.&nbsp;258<em> · Troca de pneu sobressalente</em></a></p>
+</div></details>
+
+<details><summary>Abrir o carro com a chave mecânica</summary><div class="body">
+<ol class="passos">
+<li>Retire a <b>chave mecânica</b> de dentro da chave inteligente.</li>
+<li>Na maçaneta do motorista, insira-a no pequeno orifício sob a tampa da fechadura e levante a tampa.</li>
+<li>Gire no sentido <b>anti-horário</b> para destravar (horário trava).</li>
+</ol>
+<p class="nota">Se o alarme disparar, destrave com a chave inteligente para silenciar.</p>
+
+<p class="mrefs"><a class="mref" data-p="251">Manual&nbsp;·&nbsp;p.&nbsp;251<em> · Destravamento de emergência</em></a></p>
+</div></details>
+
+<details><summary>Plugue de recarga preso na porta AC</summary><div class="body">
+<ol class="passos">
+<li>Abra o porta-malas e a placa de acabamento do <b>lado direito</b>.</li>
+<li>Abra o capô e puxe o <b>cabo de emergência da porta de carregamento</b>, no lado direito do cofre.</li>
+<li>O plugue destrava. Se não soltar, pare a recarga e acione a assistência Geely.</li>
+</ol>
+
+<p class="mrefs"><a class="mref" data-p="252">Manual&nbsp;·&nbsp;p.&nbsp;252<em> · Desbloqueio do plugue AC</em></a></p>
+</div></details>
+
+<details><summary>Abrir o porta-malas por dentro</summary><div class="body">
+<ol class="passos">
+<li>Rebata os bancos traseiros e acesse o porta-malas.</li>
+<li>Remova a tampinha do dispositivo de emergência no painel interno da tampa.</li>
+<li>Gire o interruptor para a <b>esquerda</b> — o porta-malas abre.</li>
+</ol>
+
+<p class="mrefs"><a class="mref" data-p="263">Manual&nbsp;·&nbsp;p.&nbsp;263<em> · Desbloqueio de emergência do porta-malas</em></a></p>
+</div></details>
+
+<details><summary>Bateria 12 V descarregada (chupeta)</summary><div class="body">
+<p>A bateria de baixa tensão fica no <b>porta-malas, lado direito</b> (atrás da placa de acabamento). Ordem dos cabos:</p>
+<ol class="passos">
+<li>Vermelho no <b>+</b> do carro socorrista.</li>
+<li>Vermelho no <b>+</b> do EX5.</li>
+<li>Preto no <b>−</b> do EX5.</li>
+<li>Preto no <b>−</b> do socorrista.</li>
+<li>Dê a partida. Para desconectar, ordem <b>inversa</b>.</li>
+</ol>
+<div class="aviso d"><span class="i">!</span><span>Ordem errada pode causar curto — e esse reparo <b>não</b> é coberto pela garantia. Nunca ligue o carro empurrando.</span></div>
+
+<p class="mrefs"><a class="mref" data-p="263">Manual&nbsp;·&nbsp;p.&nbsp;263<em> · Arranque com cabos auxiliares</em></a></p>
+</div></details>
+
+<details><summary>Frenagem de emergência pelo botão P</summary><div class="body">
+<p>Em pane total do freio em movimento: <b>segure o botão P pressionado</b> — o EPB freia o carro. Solte para liberar. Nunca use como freio comum.</p>
+
+<p class="mrefs"><a class="mref" data-p="121">Manual&nbsp;·&nbsp;p.&nbsp;121<em> · Freio de estacionamento eletrônico</em></a></p>
+</div></details>
+
+<details><summary>Kit de reparo rápido de pneus (selante + compressor)</summary><div class="body">
+<p>Fica no <b>kit de bordo do porta-malas</b>. Serve apenas para <b>furos na banda de rodagem</b> — rasgos e danos na lateral exigem troca.</p>
+<ol class="passos">
+<li>Pare em local seguro, pisca-alerta ligado e triângulo posicionado.</li>
+<li>Injete o <b>selante</b> e calibre com a <b>bomba elétrica</b> (tomada 12 V), conforme as instruções do kit.</li>
+<li>Rode <b>3 km a no máximo 80 km/h</b> logo em seguida, para o selante vedar por igual.</li>
+<li>Procure a assistência para reparo definitivo. Troque o frasco de selante <b>após o uso</b> e observe a validade.</li>
+</ol>
+<p class="mrefs"><a class="mref" data-p="256">Manual&nbsp;·&nbsp;p.&nbsp;256<em> · Reparação rápida de pneus</em></a></p>
+</div></details>
+
+<details><summary>Reboque — o jeito certo</summary><div class="body">
+<ul class="pts">
+<li>Use os <b>anéis de reboque</b> apenas para assistência (tirar o carro de um atoleiro, mover por curta distância <b>plana</b>), com <b>barra rígida ou cabo apropriado</b> — nunca correntes.</li>
+<li>Rosqueie o anel <b>firmemente</b> no alojamento e arranque devagar, sem trancos.</li>
+<li>Para transporte, prefira <b>plataforma (guincho)</b>.</li>
+<li>Na tela: <b>Configurações do veículo › Meu veículo › Manutenção</b> tem o <b>modo de reboque</b>.</li>
+</ul>
+<p class="mrefs"><a class="mref" data-p="252">Manual&nbsp;·&nbsp;p.&nbsp;252<em> · Anéis de reboque</em></a><a class="mref" data-p="198">Manual&nbsp;·&nbsp;p.&nbsp;198<em> · Modo de reboque (tela)</em></a></p>
+</div></details>
+
+<details><summary>Superaquecimento do sistema híbrido</summary><div class="body">
+<p>Sinais: <b>perda de potência</b> ou batidas/detonação. O que fazer:</p>
+<ol class="passos">
+<li>Saia da via com segurança, pare, ligue o pisca-alerta, engate <b>P</b> e desligue o ar-condicionado.</li>
+<li><b>Saindo vapor ou líquido</b> do cofre? Desligue o carro e <b>não abra o capô</b> até parar o vapor (pressão alta).</li>
+<li>Sem vazamento: mantenha o sistema ligado para o <b>ventilador</b> resfriar; verifique o nível do reservatório.</li>
+<li>Persistindo, acione a assistência Geely.</li>
+</ol>
+<p class="mrefs"><a class="mref" data-p="261">Manual&nbsp;·&nbsp;p.&nbsp;261<em> · Superaquecimento do sistema híbrido</em></a></p>
+</div></details>
+
+<details><summary>Onde ficam os itens de emergência</summary><div class="body">
+<table>
+<tr><td>Extintor de incêndio*</td><td>À frente do banco do <b>passageiro dianteiro</b>.</td></tr>
+<tr><td>Kit de reparo de pneus*</td><td>Kit de bordo, no porta-malas.</td></tr>
+<tr><td>Triângulo, colete e primeiros socorros*</td><td>Junto ao kit de bordo do porta-malas.</td></tr>
+</table>
+<p class="mrefs"><a class="mref" data-p="254">Manual&nbsp;·&nbsp;p.&nbsp;254<em> · Colete refletivo</em></a><a class="mref" data-p="255">Manual&nbsp;·&nbsp;p.&nbsp;255<em> · Triângulo e primeiros socorros</em></a><a class="mref" data-p="256">Manual&nbsp;·&nbsp;p.&nbsp;256<em> · Extintor de incêndio</em></a></p>
+</div></details>
+
+</div>
+</section>
+
+<!-- ========== 17M · MANUTENÇÃO ========== -->
+<section class="mod" id="s17m">
+<div class="sec-head"><span class="num">Seção 17</span><h2>Manutenção e cuidados</h2>
+<p>O básico que o dono consegue verificar sozinho — com a página exata do manual.</p></div>
+<div class="grupo">
+
+<details><summary>Abrir e fechar o capô</summary><div class="body">
+<ol class="passos">
+<li>Puxe a <b>alça de abertura</b> na parte inferior esquerda do painel (lado do motorista).</li>
+<li>Na frente do carro, empurre a <b>trava de segurança</b> na direção indicada e levante o capô.</li>
+<li>Apoie o capô com os <b>suportes</b>.</li>
+<li>Para fechar: remova e prenda os suportes, baixe o capô até o <b>clique</b> e confirme puxando a borda dianteira.</li>
+</ol>
+<div class="aviso d"><span class="i">!</span><span>Nunca dirija com o capô mal travado. E lembre: o EM-i tem <b>sistema de alta tensão</b> — não toque em cabos e componentes laranja.</span></div>
+<p class="mrefs"><a class="mref" data-p="222">Manual&nbsp;·&nbsp;p.&nbsp;222<em> · Abra e feche a tampa dianteira</em></a></p>
+</div></details>
+
+<details><summary>Checagens sob o capô (óleo, arrefecimento, freio, lavador)</summary><div class="body">
+<ul class="pts">
+<li><b>Óleo do motor:</b> em piso plano, motor desligado há ~10 min, confira pela <b>vareta</b>; mantenha o nível a ~3/4 entre MIN e MAX. Especificação: <b>API SP 5W-40</b> (região quente) · capacidade 4,0–4,3 L.</li>
+<li><b>Arrefecimento:</b> nível entre MIN e MAX do reservatório; só use líquido à base de <b>etilenoglicol certificado Geely</b> (9,5 L no sistema).</li>
+<li><b>Fluido de freio:</b> entre MIN e MAX; nível caindo = procure a assistência.</li>
+<li><b>Água do lavador:</b> só <b>fluido próprio</b> — água com sabão pode danificar a pintura e o sistema.</li>
+</ul>
+<p class="mrefs"><a class="mref" data-p="223">Manual&nbsp;·&nbsp;p.&nbsp;223<em> · Óleo do motor</em></a><a class="mref" data-p="224">Manual&nbsp;·&nbsp;p.&nbsp;224<em> · Líquido de arrefecimento</em></a><a class="mref" data-p="226">Manual&nbsp;·&nbsp;p.&nbsp;226<em> · Fluido de freio</em></a><a class="mref" data-p="227">Manual&nbsp;·&nbsp;p.&nbsp;227<em> · Líquido de lavagem</em></a></p>
+</div></details>
+
+<details><summary>Manutenção inteligente pela tela</summary><div class="body">
+<ol class="passos">
+<li>Abra <b>Configurações do veículo › Meu veículo › Manutenção</b>.</li>
+<li>Veja a <b>manutenção inteligente do motor</b>: km rodados desde a última troca e dias de uso do óleo.</li>
+<li>No mesmo menu: <b>modo de manutenção do limpador</b> (palhetas em posição de troca) e <b>modo de reboque</b>.</li>
+</ol>
+<p class="mrefs"><a class="mref" data-p="198">Manual&nbsp;·&nbsp;p.&nbsp;198<em> · Meu veículo · Manutenção</em></a></p>
+</div></details>
+
+<details><summary><svg class="cico"><use href="#i-tire"/></svg>Pneus, calibragem e TPMS</summary><div class="body">
+<ul class="pts">
+<li>Confira a pressão <b>pelo menos 1× por mês</b>, com pneus frios.</li>
+<li>Pressões de referência: <b>250 kPa</b> (≈36 psi) em meia carga · <b>280 kPa</b> (≈41 psi) com carga total · estepe <b>420 kPa</b>.</li>
+<li>Troque o pneu quando o sulco chegar a <b>1,6 mm</b> (indicador de desgaste aparente).</li>
+<li>O <b>TPMS</b> mostra a pressão em tempo real no painel e alerta para pressão baixa, perda rápida de ar e temperatura alta. Após rodízio ou troca de pneus, o sistema faz um <b>autoaprendizado</b>.</li>
+</ul>
+<p class="mrefs"><a class="mref" data-p="130">Manual&nbsp;·&nbsp;p.&nbsp;130<em> · Monitoramento de pressão (TPMS)</em></a><a class="mref" data-p="234">Manual&nbsp;·&nbsp;p.&nbsp;234<em> · Manutenção de pneus</em></a><a class="mref" data-p="277">Manual&nbsp;·&nbsp;p.&nbsp;277<em> · Pressões de referência</em></a></p>
+</div></details>
+
+<details><summary><svg class="cico"><use href="#i-batt12"/></svg>Bateria 12 V — cuidados</summary><div class="body">
+<ul class="pts">
+<li>É <b>isenta de manutenção</b>, mas evite descarga completa e desuso prolongado.</li>
+<li>Tentativas de partida: no máximo <b>5 segundos</b> cada, com intervalo de 10–15 s.</li>
+<li>Bateria fraca? Carregue-a fora do veículo ou use a partida auxiliar (Seção 16).</li>
+</ul>
+<p class="mrefs"><a class="mref" data-p="229">Manual&nbsp;·&nbsp;p.&nbsp;229<em> · Manutenção de baterias de baixa tensão</em></a></p>
+</div></details>
+
+<details><summary>Palhetas do limpador — quando e como trocar</summary><div class="body">
+<ul class="pts">
+<li>Troque se a borracha estiver <b>endurecida ou rachada</b>, se deixar riscos ou áreas sem limpar.</li>
+<li>Use palhetas com a <b>mesma especificação</b> das originais.</li>
+<li>Lave as palhetas com água morna e sabão; nunca as use para raspar lama seca.</li>
+<li>Ative o <b>modo de manutenção do limpador</b> na tela para posicioná-las para a troca.</li>
+</ul>
+<p class="mrefs"><a class="mref" data-p="227">Manual&nbsp;·&nbsp;p.&nbsp;227<em> · Troca das palhetas</em></a></p>
+</div></details>
+
+<details><summary>Lâmpadas e fusíveis</summary><div class="body">
+<ul class="pts">
+<li>As luzes são <b>LED</b>: em caso de falha, a troca é na concessionária. Embaçamento leve no farol após chuva/lavagem é normal e some com o uso.</li>
+<li><b>Fusível queimado?</b> Desligue tudo (OFF), desconecte o negativo da bateria 12 V, remova o fusível com o clipe e confira o filamento. Substitua <b>sempre pelo mesmo modelo e amperagem</b>.</li>
+<li>Caixas de fusíveis: <b>cabine dianteira</b> e <b>interna</b> — os mapas completos estão no manual.</li>
+</ul>
+<p class="mrefs"><a class="mref" data-p="240">Manual&nbsp;·&nbsp;p.&nbsp;240<em> · Troca de lâmpadas</em></a><a class="mref" data-p="241">Manual&nbsp;·&nbsp;p.&nbsp;241<em> · Verificação de fusíveis</em></a><a class="mref" data-p="242">Manual&nbsp;·&nbsp;p.&nbsp;242<em> · Caixa de fusíveis da cabine</em></a></p>
+</div></details>
+
+<details><summary>Limpeza sem estragar o interior</summary><div class="body">
+<ul class="pts">
+<li><b>Couro:</b> pano macio e sabão neutro; seque naturalmente. Nada de polidores, silicone, vapor ou graxa.</li>
+<li><b>Painel e plásticos:</b> proibido polidor — além de manchar, cria reflexos no para-brisa.</li>
+<li>Evite produtos com <b>álcool</b> e solventes fortes no interior.</li>
+</ul>
+<p class="mrefs"><a class="mref" data-p="236">Manual&nbsp;·&nbsp;p.&nbsp;236<em> · Limpeza externa</em></a><a class="mref" data-p="238">Manual&nbsp;·&nbsp;p.&nbsp;238<em> · Limpeza interna</em></a></p>
+</div></details>
+
+</div>
+</section>
+
+<!-- ========== 17 ========== -->
+<section class="mod" id="s17">
+<div class="sec-head"><span class="num">Seção 18</span><h2>Testes de segurança</h2>
+<p>Resultados independentes de colisão — Euro NCAP e ANCAP.</p></div>
+<figure class="sbanner"><img src="https://www.datocms-assets.com/185491/1766560507-driving-safety-euro-ncap-five-star-rating.png?auto=format&w=900" alt="" loading="lazy" onerror="this.style.display='none'"><figcaption>Euro NCAP ★★★★★</figcaption></figure>
+<div class="grupo">
+
+<details><summary><svg class="cico"><use href="#i-shield"/></svg>EX5 EM-i: 5 estrelas no Euro NCAP e no ANCAP<span class="vbadge">vídeo</span></summary><div class="body">
+<p>O próprio <b>EX5 EM-i</b> (vendido como STARRAY EM-i em outros mercados) conquistou a nota máxima nos dois programas: <b>Euro NCAP em dez/2025</b> e <b>ANCAP em fev/2026</b>.</p>
+<table>
+<tr><th>Categoria</th><th>Nota</th></tr>
+<tr><td>Proteção de ocupantes adultos</td><td><b>90%</b></td></tr>
+<tr><td>Proteção de crianças</td><td><b>87%</b></td></tr>
+<tr><td>Usuários vulneráveis da via (pedestres, ciclistas, motociclistas)</td><td><b>86%</b></td></tr>
+<tr><td>Assistências de segurança (ADAS)</td><td><b>82%</b></td></tr>
+</table>
+<p><b>Destaques do relatório:</b></p>
+<ul class="pts">
+<li>Cabine <b>estável</b> no impacto frontal com deslocamento, com boa proteção para ocupantes de diferentes tamanhos e posições.</li>
+<li><b>Pontuação máxima</b> no teste de impacto lateral com barreira.</li>
+<li><b>Pontuação máxima</b> na proteção dinâmica das crianças (bonecos de 6 e 10 anos) nos testes frontal e lateral.</li>
+<li><b>7 airbags</b>, incluindo o <b>airbag central</b> entre motorista e passageiro (reduz ferimentos entre ocupantes no impacto lateral).</li>
+<li><b>Detecção direta de presença de criança</b> no interior e sistema eCall de chamada de emergência.</li>
+<li>Sistema de <b>prevenção de impactos secundários</b> após a colisão (a frenagem pós-colisão da Seção 04).</li>
+</ul>
+<p class="nota">Notas oficiais ANCAP (critérios 2023–2025), idênticas em quase tudo às do Euro NCAP. Relatório completo: euroncap.com › GEELY STARRAY EM-i.</p>
+<a class="vlink" href="https://www.euroncap.com/assessments/geely/starray+em-i/1211/" target="_blank" rel="noopener">
+<span class="play">🛡</span><span><span class="tt">Relatório oficial Euro NCAP — STARRAY EM-i</span><br><span class="st">euroncap.com · dezembro 2025</span></span><span class="go">›</span></a>
+<a class="vlink" href="https://www.youtube.com/watch?v=ijSNTMqeQ4w" target="_blank" rel="noopener">
+<span class="play">▶</span><span><span class="tt">EX5 EM-i — Euro NCAP 5-Star Safety Test</span><br><span class="st">Vídeo oficial Geely</span></span><span class="go">›</span></a>
+</div></details>
+
+<details><summary>EX5 elétrico: o crash test em vídeo<span class="vbadge">vídeo</span></summary><div class="body">
+<p>O EX5 100% elétrico, primeiro da família testado, também levou <b>5 estrelas</b> no Euro NCAP (abr/2025): adultos <b>86%</b> · crianças <b>87%</b> · usuários vulneráveis <b>83%</b> · assistências <b>83%</b>.</p>
+<p><b>Guia do vídeo oficial do Euro NCAP</b> (com as batidas reais):</p>
+<table>
+<tr><td>00:03</td><td>Classificação do veículo</td></tr>
+<tr><td>00:10</td><td>Proteção de ocupantes adultos</td></tr>
+<tr><td>01:36</td><td>Proteção de crianças</td></tr>
+<tr><td>01:54</td><td>Usuários vulneráveis da via</td></tr>
+<tr><td>02:45</td><td>Assistências de segurança</td></tr>
+</table>
+<a class="vlink" href="https://www.youtube.com/watch?v=At8bb7Wlba0" target="_blank" rel="noopener">
+<span class="play">▶</span><span><span class="tt">Euro NCAP Crash &amp; Safety Tests — GEELY EX5 2025</span><br><span class="st">Canal oficial Euro NCAP</span></span><span class="go">›</span></a>
+<a class="vlink" href="https://www.euroncap.com/en/results/geely/ex5/54531" target="_blank" rel="noopener">
+<span class="play">🛡</span><span><span class="tt">Relatório oficial Euro NCAP — EX5</span><br><span class="st">euroncap.com · abril 2025</span></span><span class="go">›</span></a>
+</div></details>
+
+<details><summary>O que o Euro NCAP testa</summary><div class="body">
+<p><b>Impactos (segurança passiva):</b></p>
+<ul class="pts">
+<li><b>Frontal com deslocamento:</b> 50% da largura do carro atinge uma barreira deformável em movimento, a 50 km/h.</li>
+<li><b>Frontal total:</b> o carro colide com uma barreira rígida em toda a largura.</li>
+<li><b>Lateral:</b> barreira deformável móvel atinge a porta do motorista.</li>
+<li><b>Poste:</b> o carro é lançado lateralmente contra um poste rígido — avalia inclusive a robustez do <b>airbag central</b>.</li>
+<li><b>Efeito chicote (whiplash):</b> teste de bancos e apoios de cabeça em trenó, simulando batida traseira.</li>
+</ul>
+<p><b>Pedestres e ciclistas:</b></p>
+<ul class="pts">
+<li>Impactadores que simulam <b>cabeça de adulto e de criança</b> e <b>pernas</b> (parte superior e inferior) contra capô e para-brisa.</li>
+<li>Testes de <b>frenagem automática (AEB)</b> para pedestres e ciclistas.</li>
+<li>Desde 2023: cenário de <b>prevenção de "dooring"</b> — evitar que a porta seja aberta na trajetória de um ciclista.</li>
+</ul>
+<p><b>Segurança ativa (ADAS):</b></p>
+<ul class="pts">
+<li>AEB em cenários <b>carro contra carro</b> e <b>carro contra motocicleta</b>.</li>
+<li><b>Monitoramento dos ocupantes:</b> lembrete de cinto, fadiga, distração e impedimento do motorista.</li>
+<li><b>Suporte de faixa</b> e tecnologias de <b>assistência de velocidade</b>.</li>
+</ul>
+<p class="nota">As quatro categorias de nota (adultos, crianças, usuários vulneráveis e assistências) combinadas definem a classificação final em estrelas.</p>
+</div></details>
+
+</div>
+</section>
+
+<!-- ========== 18 ========== -->
+<section class="mod" id="s18">
+<div class="sec-head"><span class="num">Seção 19</span><h2>Ficha rápida — versão Max</h2></div>
+<figure class="sbanner"><img src="https://www.datocms-assets.com/185491/1766543784-exterior-dynamic-rear-design.jpg?auto=format&w=900" alt="" loading="lazy" onerror="this.style.display='none'"><figcaption>Exterior</figcaption></figure>
+<div class="grupo">
+
+<details><summary>Especificações essenciais</summary><div class="body">
+<table>
+<tr><td>Potência combinada</td><td><b>262 cv</b> · 380 Nm · 0–100 em 7,8 s</td></tr>
+<tr><td>Motores</td><td>Elétrico 218 cv + 1.5 aspirado 100 cv</td></tr>
+<tr><td>Bateria</td><td>LFP <b>18,4 kWh</b> (Ultra: 29,8 kWh)</td></tr>
+<tr><td>Autonomia elétrica</td><td>65 km INMETRO · 105 km NEDC</td></tr>
+<tr><td>Autonomia combinada</td><td>~1.245 km NEDC</td></tr>
+<tr><td>Tanque / consumo</td><td>60 L · 14,6 urb / 13,3 rod (km/l INMETRO)</td></tr>
+<tr><td>Recarga</td><td>AC 6,6 kW · DC 30 kW</td></tr>
+<tr><td>Pneus</td><td>235/50 R19 (Pro: 225/55 R18) · estepe provisório (máx. 80 km/h)</td></tr>
+<tr><td>Porta-malas</td><td>428 L · 2.065 L com bancos rebatidos</td></tr>
+<tr><td>Segurança</td><td><b>5 estrelas</b> Euro NCAP e ANCAP · 7 airbags (incl. central)</td></tr>
+<tr><td>Garantia</td><td>Veículo 6 anos/150 mil km · Bateria <b>8 anos/150 mil km</b></td></tr>
+<tr><td>Pilha da chave</td><td>CR2032 · 3 V</td></tr>
+<tr><td>Óleo do motor</td><td>API SP 5W-40 (região quente) · 4,0–4,3 L</td></tr>
+</table>
+
+<p class="mrefs"><a class="mref" data-p="274">Manual&nbsp;·&nbsp;p.&nbsp;274<em> · Dimensões e pesos</em></a><a class="mref" data-p="277">Manual&nbsp;·&nbsp;p.&nbsp;277<em> · Pneus e pressões</em></a><a class="mref" data-p="278">Manual&nbsp;·&nbsp;p.&nbsp;278<em> · Fluidos e capacidades</em></a></p>
+</div></details>
+
+<details><summary>Playlist oficial de vídeos Geely<span class="vbadge">vídeo</span></summary><div class="body">
+<p>Todos os vídeos citados neste guia fazem parte da série oficial do EX5 EM-i no canal Geely Brasil — 18 episódios curtos, um por função.</p>
+<a class="vlink" href="https://www.youtube.com/playlist?list=PLPt8kA84C2WuF-r2Ml9i4d5IG2MHCjVgF" target="_blank" rel="noopener">
+<span class="play">▶</span><span><span class="tt">Playlist completa — GEELY EX5 EM-i</span><br><span class="st">Canal oficial Geely Brasil no YouTube</span></span><span class="go">›</span></a>
+</div></details>
+
+</div>
+</section>
+
+<footer>
+Guia não oficial, elaborado a partir do Manual do Proprietário Geely EX5 EM-i (edição dez/2025),
+da ficha de especificações, de comunicados e da série oficial de vídeos Geely Brasil,
+além de reviews independentes.<br><br>
+<b>Links 📖 para o manual:</b> apontam para o PDF oficial hospedado pela Geely Brasil — funcionam em
+qualquer aparelho com internet, sem configuração. As páginas citadas são as impressas no rodapé do manual.
+Em computador (Chrome, Edge, Firefox) o PDF abre já na página certa; no iPhone o PDF abre, mas o Safari pode
+ignorar o salto de página. Para usar uma cópia local (offline), edite a linha MANUAL_PDF no início do código
+deste arquivo — a instrução está comentada lá.<br>
+A lista oficial de comandos de voz reside no veículo e é atualizada via OTA.<br><br>
+Para instalar no iPhone: abra no Safari · Compartilhar · <b>Adicionar à Tela de Início</b>.<br>
+O texto do guia funciona offline; as fotos (© Geely Auto, carregadas do site oficial) e os vídeos exigem internet.
+</footer>
+
+</main>
+
+<script>
+/* ========== Manual do proprietário (PDF) ==========
+   Os selos "Manual · p. N" abrem o PDF do manual DIRETO na página citada.
+   PADRÃO: PDF oficial hospedado pela Geely Brasil — os links funcionam em qualquer
+   aparelho com internet, sem precisar guardar o arquivo junto do guia.
+   MODO LOCAL (offline): comente a linha da URL e descomente a linha de baixo,
+   deixando o PDF na mesma pasta deste arquivo.
+   PDF_OFFSET = páginas do arquivo antes da página impressa "1" (capa + prefácio).
+   Se os links caírem deslocados no seu PDF, corrija apenas esse número. */
+const MANUAL_PDF = 'https://static.autoforce.com/plugins/files/clientes/geely-brasil/produtos/ws/manual-do-proprietário-geely-ex5-em-i.pdf';
+// const MANUAL_PDF = 'manualdoproprietáriogeelyex5emi.pdf';
+const PDF_OFFSET = 3; // páginas antes da p. impressa 1 (capa + prefácio + direitos)
+const _ml=document.getElementById('manualLink');
+if(_ml) _ml.href=encodeURI(MANUAL_PDF);
+document.querySelectorAll('a.mref').forEach(a=>{
+  const p = parseInt(a.dataset.p, 10);
+  a.href = encodeURI(MANUAL_PDF) + '#page=' + (p + PDF_OFFSET);
+  a.target = '_blank'; a.rel = 'noopener';
+  a.title = 'Abrir o manual do proprietário na página ' + p;
+});
+
+// Contador do catálogo de voz + contagem por cartão
+const liTotal=document.querySelectorAll('.cmds li').length;
+const tot=document.getElementById('totalCmd');
+if(tot) tot.textContent=liTotal;
+document.querySelectorAll('details').forEach(d=>{
+  const n=d.querySelectorAll('.cmds li').length;
+  if(n){const s=document.createElement('span'); s.className='qtd'; s.textContent=n+' frases';
+    d.querySelector('summary').appendChild(s);}
+});
+
+// Busca unificada: filtra cartões e, dentro do catálogo de voz, frase por frase
+const campo=document.getElementById('busca');
+let timer;
+campo.addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(filtrar,160);});
+function filtrar(){
+  const q=campo.value.trim().toLowerCase();
+  const secoes=document.querySelectorAll('section.mod');
+  const toc=document.getElementById('toc');
+  const hero=document.querySelector('.hero');
+  if(!q){
+    secoes.forEach(s=>{
+      s.classList.remove('hide');
+      s.querySelectorAll('.sub-head,.intro,.legenda,.grupo,.sbanner').forEach(e=>e.classList.remove('hide'));
+      s.querySelectorAll('details').forEach(d=>{
+        d.classList.remove('hide'); d.open=false;
+        d.querySelectorAll('.cmds li').forEach(li=>li.classList.remove('hide'));
+      });
+    });
+    toc.classList.remove('hide'); hero.classList.remove('hide');
+    return;
+  }
+  toc.classList.add('hide'); hero.classList.add('hide');
+  secoes.forEach(s=>{
+    let achouSecao=false;
+    s.querySelectorAll('details').forEach(d=>{
+      const cmds=d.querySelectorAll('.cmds li');
+      let achou=false;
+      if(cmds.length){
+        cmds.forEach(li=>{
+          const tem=li.textContent.toLowerCase().includes(q);
+          li.classList.toggle('hide',!tem);
+          if(tem) achou=true;
+        });
+        if(!achou && d.querySelector('summary').textContent.toLowerCase().includes(q)){
+          achou=true;
+          cmds.forEach(li=>li.classList.remove('hide'));
+        }
+      }else{
+        achou=d.textContent.toLowerCase().includes(q);
+      }
+      d.classList.toggle('hide',!achou);
+      d.open=achou;
+      if(achou) achouSecao=true;
+    });
+    s.querySelectorAll('.grupo').forEach(g=>{
+      g.classList.toggle('hide', !g.querySelector('details:not(.hide)'));
+    });
+    s.querySelectorAll('.sub-head').forEach(h=>{
+      const g=h.nextElementSibling;
+      h.classList.toggle('hide', !(g && !g.classList.contains('hide')));
+    });
+    s.querySelectorAll('.intro,.legenda,.sbanner').forEach(e=>e.classList.toggle('hide',true));
+    s.classList.toggle('hide',!achouSecao);
+  });
+}
+</script>
+</body>
+</html>
