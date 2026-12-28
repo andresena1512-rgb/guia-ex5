@@ -6,6 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Guia EX5 EM-i</title>
+<meta name="claude:search" content="Guia não oficial do proprietário do Geely EX5 EM-i, em português, com busca e 20 seções em cartões que abrem ao toque: chave, partida, condução, multimídia, app My Geely no iPhone e seus ícones, comandos de voz, ar-condicionado, recarga, abastecimento, emergências, manutenção e ficha técnica. Traz links para as páginas do manual oficial.">
 <style>
 :root{
   --bg:#f5f5f7; --card:#ffffff; --txt:#1d1d1f; --sec:#6e6e73;
@@ -248,6 +249,22 @@ summary .qtd{font-size:12px; color:var(--sec); font-weight:500;}
   font-size:22px; font-weight:700; color:var(--accent); font-family:Georgia,serif;
 }
 .cmds li i{color:var(--sec); font-style:normal; font-size:13.5px; display:block; margin-top:1px;}
+
+/* ===== App My Geely ===== */
+.icongrid .dot{display:inline-block; margin-left:6px; vertical-align:1px;}
+.icongrid.um{grid-template-columns:1fr;}
+.icongrid.um b{font-size:14.5px;}
+.icongrid.um span{font-size:13.5px; line-height:1.4; margin-top:2px;}
+.icongrid em{font-style:normal; color:var(--txt);}
+.tela{list-style:none; margin:10px 0 4px; padding:0;}
+.tela li{display:flex; gap:12px; align-items:flex-start; background:var(--pill); border-radius:12px; padding:11px 13px; margin:0 0 7px;}
+.tela svg{width:24px;height:24px;flex:none;color:var(--accent);fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-top:1px;}
+.tela b{display:block; font-size:14.5px; line-height:1.3;}
+.tela span{display:block; font-size:13px; color:var(--sec); line-height:1.4; margin-top:2px;}
+.fontes{max-width:640px; margin:0 auto 26px; text-align:left;}
+.fontes h3{font-size:13px; font-weight:600; letter-spacing:1.2px; text-transform:uppercase; margin:0 0 8px; color:var(--sec);}
+.fontes p{margin:0 0 9px; overflow-wrap:anywhere;}
+.fontes a{color:var(--accent); text-decoration:none;}
 </style>
 </head>
 <body>
@@ -292,6 +309,24 @@ summary .qtd{font-size:12px; color:var(--sec); font-weight:500;}
 <symbol id="i-speaker" viewBox="0 0 24 24"><path d="M4.5 9.5v5H8l5 4v-13l-5 4zM16 9.5a4 4 0 0 1 0 5M18.5 7a8 8 0 0 1 0 10"/></symbol>
 <symbol id="i-defrost" viewBox="0 0 24 24"><path d="M6 5c4-2 8-2 12 0 1.6.8 2 3 1 6s-2.6 6-5 7c-3 1.2-7 1.2-9 0-2.4-1-3.5-4-3-7 .3-2.4 1.4-5 4-6z" transform="scale(.92) translate(1 1)"/><path d="M9 8c-1 2 1 3 0 5m3.5-5c-1 2 1 3 0 5m3.5-5c-1 2 1 3 0 5"/></symbol>
 <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.4"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5M12 14.6v2"/></symbol>
+<symbol id="i-find" viewBox="0 0 24 24"><path d="M3.5 17v-5l2-5.5h9l1.6 4.2M3.5 12h6.5M3.5 17h5"/><circle cx="15" cy="15.2" r="3.7"/><path d="m17.8 18 3 3"/></symbol>
+<symbol id="i-boot" viewBox="0 0 24 24"><path d="M10 4.5h6.5l3.5 6v8h-6M16 10.5h4"/><rect x="3.5" y="13.5" width="7" height="6" rx="1.4"/><path d="M5.2 13.5V12a1.8 1.8 0 0 1 3.6 0v1.5"/></symbol>
+<symbol id="i-door" viewBox="0 0 24 24"><path d="M4.5 11 9 4.5h10.5v15h-15zM4.5 11h15M14.5 14.5h2.5"/></symbol>
+<symbol id="i-vent" viewBox="0 0 24 24"><path d="M4.5 12v7.5h15V12zM4.5 12l3-5M15 15.5h2"/><path d="M11 9.2c1.4-1.2 2.6 1.2 4 0s2.600-1.200 4 0M11 5.700c1.400-1.200 2.600 1.200 4 0s2.600-1.200 4 0"/></symbol>
+<symbol id="i-window" viewBox="0 0 24 24"><path d="M4.500 13.500v6h15v-6zM4.500 13.500 7 7.500M19.500 13.500V6M13 3.500v6.500m0 0-2.700-2.700M13 10l2.700-2.700"/></symbol>
+<symbol id="i-shade" viewBox="0 0 24 24"><path d="M6.500 14.500h13L17 19.500H4zM8.500 11.500a3.700 3.700 0 0 1 7.400 0M12.200 3.500v1.800M5.800 6.200 7 7.500M18.600 6.200l-1.200 1.300M4 11.500h1.700M18.700 11.500h1.800"/></symbol>
+<symbol id="i-power" viewBox="0 0 24 24"><path d="M12 3.500v8M7.200 6.500a7.500 7.500 0 1 0 9.600 0"/></symbol>
+<symbol id="i-roof" viewBox="0 0 24 24"><path d="M7 5h10l2.500 14h-15zM10 13.500l4-3.500M10.500 16.500l4-3.500"/></symbol>
+<symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 20c0-9 4-14.500 14.500-15.500C20 14 16 19 9.500 18.500c-2.500-.200-4-2-3.500-5M5 20c1.500-5 4-7.500 8-9.500"/></symbol>
+<symbol id="i-leafp" viewBox="0 0 24 24"><path d="M5 20c0-9 4-14.500 14.500-15.500C20 14 16 19 9.500 18.500c-2.500-.200-4-2-3.500-5"/><path d="M11.300 15.500V9.500h2a1.800 1.800 0 0 1 0 3.600h-2"/></symbol>
+<symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 3v18M4.200 7.500l15.600 9M19.800 7.500l-15.600 9M9.800 4.500 12 6.500l2.200-2M9.800 19.500l2.200-2 2.200 2"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21c4.500-5 6.500-8 6.500-11a6.500 6.500 0 0 0-13 0c0 3 2 6 6.500 11z"/><circle cx="12" cy="10" r="2.300"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.500 1.500h-15zM10 21h4"/></symbol>
+<symbol id="i-store" viewBox="0 0 24 24"><path d="M5 11v8.500h14V11M4 9l1.800-4.500h12.400L20 9a2.700 2.700 0 0 1-5.300 0 2.700 2.700 0 0 1-5.400 0A2.700 2.700 0 0 1 4 9z"/></symbol>
+<symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3.500c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/></symbol>
+<symbol id="i-hood" viewBox="0 0 24 24"><path d="M4 6c5 2 11 2 16 0l-1.500 11c-1 1.500-12 1.500-13 0zM7.500 8l1 9M16.500 8l-1 9"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5.500" width="16" height="14.500" rx="2.400"/><path d="M4 10h16M8.500 3.500v4M15.500 3.500v4M9 14.800l2.200 2.200 4-4"/></symbol>
 </defs></svg>
 
 <header>
@@ -332,14 +367,15 @@ summary .qtd{font-size:12px; color:var(--sec); font-weight:500;}
   <a href="#s9"><span class="n">09</span>Câmera 360°, GPS e apps<span class="chev">›</span></a>
   <a href="#s10"><span class="n">10</span>Repouso e acampamento<span class="chev">›</span></a>
   <a href="#s11"><span class="n">11</span>Celular, som e conectividade<span class="chev">›</span></a>
-  <a href="#s12"><span class="n">12</span>Comandos de voz "Olá, Geely"<span class="chev">›</span></a>
-  <a href="#s13"><span class="n">13</span>Ar-condicionado<span class="chev">›</span></a>
-  <a href="#s14"><span class="n">14</span>Recarga elétrica<span class="chev">›</span></a>
-  <a href="#s15"><span class="n">15</span>Abastecer gasolina<span class="chev">›</span></a>
-  <a href="#s16"><span class="n">16</span>Emergências e estepe<span class="chev">›</span></a>
-  <a href="#s17m"><span class="n">17</span>Manutenção e cuidados<span class="chev">›</span></a>
-  <a href="#s17"><span class="n">18</span>Testes de segurança<span class="chev">›</span></a>
-  <a href="#s18"><span class="n">19</span>Ficha rápida<span class="chev">›</span></a>
+  <a href="#sapp"><span class="n">12</span>App My Geely no iPhone<span class="chev">›</span></a>
+  <a href="#s12"><span class="n">13</span>Comandos de voz "Olá, Geely"<span class="chev">›</span></a>
+  <a href="#s13"><span class="n">14</span>Ar-condicionado<span class="chev">›</span></a>
+  <a href="#s14"><span class="n">15</span>Recarga elétrica<span class="chev">›</span></a>
+  <a href="#s15"><span class="n">16</span>Abastecer gasolina<span class="chev">›</span></a>
+  <a href="#s16"><span class="n">17</span>Emergências e estepe<span class="chev">›</span></a>
+  <a href="#s17m"><span class="n">18</span>Manutenção e cuidados<span class="chev">›</span></a>
+  <a href="#s17"><span class="n">19</span>Testes de segurança<span class="chev">›</span></a>
+  <a href="#s18"><span class="n">20</span>Ficha rápida<span class="chev">›</span></a>
 </nav>
 
 <!-- ========== 01 ========== -->
@@ -1502,9 +1538,194 @@ summary .qtd{font-size:12px; color:var(--sec); font-weight:500;}
 </div>
 </section>
 
-<!-- ========== 12 · COMANDOS DE VOZ ========== -->
+<!-- ========== APP MY GEELY ========== -->
+<section class="mod" id="sapp">
+<div class="sec-head"><span class="num">Seção 12</span><h2>App My Geely no iPhone</h2>
+<p>O que cada tela mostra, o que cada ícone faz e como usar no dia a dia.</p></div>
+
+<div class="intro">
+<b>Como o app fala com o carro.</b> O comando sai do celular, passa pela internet e chega ao carro pelo <b>chip 4G que já vem instalado nele</b>. Por isso funciona de longe, mas depende de sinal: em garagem no subsolo, o comando pode demorar ou falhar.
+</div>
+
+<div class="legenda">
+  <span><span class="dot o"></span>Nome aparece no app ou na página da Geely</span>
+  <span><span class="dot r"></span>Ícone sem legenda: significado deduzido</span>
+</div>
+
+<p class="sub-head">Tela inicial</p>
+<div class="grupo">
+
+<details><summary><svg class="cico"><use href="#i-phone"/></svg>Mapa da tela inicial</summary><div class="body">
+<p>De cima para baixo:</p>
+<ul class="tela">
+<li><svg><use href="#i-bell"/></svg><div><b>Sino</b><span>Avisos do app. O ponto vermelho indica aviso não lido.</span></div></li>
+<li><svg><use href="#i-gauge"/></svg><div><b>Autonomia total</b><span>O número grande é a soma de duas partes: o <b style="display:inline;font-size:inherit">raio verde</b> (bateria) e a <b style="display:inline;font-size:inherit">gota azul</b> (gasolina). Ex.: 50 km + 500 km = 550 km.</span></div></li>
+<li><svg><use href="#i-ota"/></svg><div><b>Atualizado em…</b><span>Mês.dia e hora do último contato do carro. Os números são <b style="display:inline;font-size:inherit">daquele momento</b>, não ao vivo.</span></div></li>
+<li><svg><use href="#i-grid"/></svg><div><b>Atalhos</b><span>Dois painéis. Deslize para o lado para ver o segundo; os traços embaixo mostram em qual você está.</span></div></li>
+<li><svg><use href="#i-pin"/></svg><div><b>Localização do carro</b><span>Abre o mapa com a última posição conhecida.</span></div></li>
+<li><svg><use href="#i-plug"/></svg><div><b>Área de carregamento</b><span>Porcentagem da bateria e quilômetros no elétrico.</span></div></li>
+<li><svg><use href="#i-fan"/></svg><div><b>Ambiente</b><span>Número grande = temperatura escolhida. “Interior” = temperatura real da cabine. Atalhos: A/C e G-Clean.</span></div></li>
+<li><svg><use href="#i-cal"/></svg><div><b>Programar uma viagem</b><span>Deixa o carro preparado para o horário de saída.</span></div></li>
+<li><svg><use href="#i-shield"/></svg><div><b>Status do carro</b><span>Portas, vidros, pneus, combustível e quilometragem.</span></div></li>
+</ul>
+<p class="nota"><b>Barra de baixo:</b> casa = tela inicial · loja = área de loja da marca · pessoa = sua conta. Os dois últimos não têm legenda no app.</p>
+</div></details>
+
+<details><summary><svg class="cico"><use href="#i-grid"/></svg>Ícones dos atalhos — primeiro painel</summary><div class="body">
+<p>Na ordem em que aparecem, da esquerda para a direita:</p>
+<div class="icongrid um">
+<div class="it"><svg class="c-blue"><use href="#i-lock"/></svg><div><b>Cadeado<i class="dot o"></i></b><span><em>Trava e destrava as portas.</em> Depois de travar, confira em Status do carro.</span></div></div>
+<div class="it"><svg class="c-blue"><use href="#i-find"/></svg><div><b>Carro com lupa<i class="dot o"></i></b><span><em>Encontra o carro:</em> buzina e pisca as luzes. Útil em estacionamento grande.</span></div></div>
+<div class="it"><svg class="c-blue"><use href="#i-boot"/></svg><div><b>Traseira com cadeado<i class="dot o"></i></b><span><em>Destrava o porta-malas.</em> Não levanta a tampa: abra pelo botão na própria tampa.</span></div></div>
+<div class="it"><svg class="c-blue"><use href="#i-vent"/></svg><div><b>Porta com o vidro entreaberto<i class="dot r"></i></b><span><em>Ventilação:</em> abre só uma fresta dos vidros para sair o ar quente. O mesmo desenho aparece com esse nome na tela Ambiente.</span></div></div>
+</div>
+<div class="aviso w"><span class="i">!</span><span>A tampa elétrica <b>não abre pelo app</b>, só destrava. Para abrir de longe, segure o botão do porta-malas na <b>chave</b>. Se ninguém abrir a tampa, ela volta a travar sozinha em pouco tempo.</span></div>
+<p class="mrefs"><a class="mref" data-p="39">Manual&nbsp;·&nbsp;p.&nbsp;39<em> · Busca do veículo</em></a><a class="mref" data-p="47">Manual&nbsp;·&nbsp;p.&nbsp;47<em> · Porta-malas</em></a></p>
+</div></details>
+
+<details><summary><svg class="cico"><use href="#i-grid"/></svg>Ícones dos atalhos — segundo painel</summary><div class="body">
+<p>Deslize o painel para o lado. Aqui nenhum ícone tem legenda, por isso todos levam o ponto laranja:</p>
+<div class="icongrid um">
+<div class="it"><svg class="c-blue"><use href="#i-window"/></svg><div><b>Porta com seta para baixo<i class="dot r"></i></b><span><em>Vidros:</em> abre ou fecha todos de uma vez.</span></div></div>
+<div class="it"><svg class="c-blue"><use href="#i-shade"/></svg><div><b>Sol sobre uma placa<i class="dot r"></i></b><span><em>Cortina solar:</em> abre ou fecha a persiana do teto.</span></div></div>
+<div class="it"><svg class="c-blue"><use href="#i-power"/></svg><div><b>Símbolo de energia<i class="dot r"></i></b><span><em>A confirmar.</em> Pelo desenho, liga ou desliga o carro. Não há fonte oficial que explique; leia o aviso na tela antes de aceitar.</span></div></div>
+<div class="it"><svg class="c-blue"><use href="#i-roof"/></svg><div><b>Vidro com reflexos<i class="dot r"></i></b><span><em>Teto solar:</em> abre ou fecha o vidro do teto.</span></div></div>
+<div class="it"><svg class="c-blue"><use href="#i-leafp"/></svg><div><b>Folha com a letra P<i class="dot r"></i></b><span><em>Conforto de estacionamento:</em> mantém o ar e a tela funcionando com o carro parado.</span></div></div>
+</div>
+<div class="aviso d"><span class="i">!</span><span>Vidros e teto abertos à distância deixam o carro <b>exposto a chuva e furto</b>. Só abra com o carro à vista e confira depois em Status do carro.</span></div>
+<p class="nota"><b>Folha com P não responde?</b> Ative antes no próprio carro, em Configurações do veículo › Controles › Modo estacionamento (Seção 10).</p>
+<p class="mrefs"><a class="mref" data-p="69">Manual&nbsp;·&nbsp;p.&nbsp;69<em> · Teto solar e cortina</em></a></p>
+</div></details>
+
+</div>
+
+<p class="sub-head">Telas internas</p>
+<div class="grupo">
+
+<details><summary><svg class="cico"><use href="#i-fan"/></svg>Ambiente — ar à distância</summary><div class="body">
+<ol class="passos">
+<li>Na tela inicial, toque em <b>Ambiente</b>.</li>
+<li>Arraste a régua: <b>floco = mais frio</b>, <b>sol = mais quente</b> (de 15,5 °C a 28,5 °C).</li>
+<li>Toque no botão azul do ar-condicionado.</li>
+<li>Confira se funcionou: a temperatura em <b>Interior</b> deve começar a mudar.</li>
+</ol>
+<div class="icongrid um">
+<div class="it"><svg class="c-blue"><use href="#i-fan"/></svg><div><b>Hélice sobre cada banco<i class="dot r"></i></b><span><em>Ventilação do banco:</em> à esquerda, motorista; à direita, passageiro.</span></div></div>
+<div class="it"><svg class="c-blue"><use href="#i-defrost"/></svg><div><b>Degelo<i class="dot o"></i></b><span><em>Desembaça o para-brisa.</em> Serve também para vidro embaçado pela chuva.</span></div></div>
+<div class="it"><svg class="c-blue"><use href="#i-sun"/></svg><div><b>Aquecimento rápido<i class="dot o"></i></b><span><em>Aquece no máximo,</em> por pouco tempo.</span></div></div>
+<div class="it"><svg class="c-blue"><use href="#i-snow"/></svg><div><b>Resfriamento rápido<i class="dot o"></i></b><span><em>Esfria no máximo.</em> Pode ligar a ventilação dos bancos e abrir uma fresta dos vidros.</span></div></div>
+<div class="it"><svg class="c-blue"><use href="#i-vent"/></svg><div><b>Ventilação<i class="dot o"></i></b><span><em>Abre uma fresta dos vidros</em> para trocar o ar.</span></div></div>
+<div class="it"><svg class="c-blue"><use href="#i-leaf"/></svg><div><b>G-Clean<i class="dot o"></i></b><span><em>Renova o ar da cabine</em> com o ventilador, sem gelar. Não funciona junto com o ar ou o degelo.</span></div></div>
+</div>
+<p class="nota">O texto “Ar-condicionado ligado” no botão azul pode confundir: ele parece ser o nome do comando, não a garantia de que o ar está ligado. Quem confirma é a temperatura do Interior.</p>
+<div class="aviso d"><span class="i">!</span><span>Ar ligado pelo app <b>não é motivo para deixar criança ou animal no carro</b>. O sinal pode cair e o ar pode desligar sozinho.</span></div>
+<p class="mrefs"><a class="mref" data-p="183">Manual&nbsp;·&nbsp;p.&nbsp;183<em> · Ar-condicionado</em></a></p>
+</div></details>
+
+<details><summary><svg class="cico"><use href="#i-plug"/></svg>Área de carregamento</summary><div class="body">
+<table>
+<tr><td>Frase no topo</td><td>Diz se está carregando e se o <b>carregador está conectado</b>.</td></tr>
+<tr><td>Faixa colorida</td><td>Carga da bateria, em quilômetros e em porcentagem.</td></tr>
+<tr><td>Carregamento programado</td><td>Liga a recarga com hora marcada. <b>Só vale para carga AC</b> (casa ou wallbox), não para a rápida.</td></tr>
+<tr><td>Tempo de carga</td><td>Apesar do nome, é a <b>janela de horário</b>: início e fim da recarga.</td></tr>
+</table>
+<p><b>Carregar de madrugada:</b></p>
+<ol class="passos">
+<li>Toque em <b>Tempo de carga</b> e defina início e fim.</li>
+<li>Ligue a chave <b>Carregamento programado</b>.</li>
+<li>Conecte o carregador. A luz da tomada do carro fica <b>azul</b> até chegar a hora (Seção 15).</li>
+</ol>
+<div class="aviso w"><span class="i">!</span><span>Precisa carregar agora e nada acontece? Veja se o <b>Carregamento programado</b> ficou ligado: ele segura a carga até o horário.</span></div>
+<p class="mrefs"><a class="mref" data-p="217">Manual&nbsp;·&nbsp;p.&nbsp;217<em> · Central de energia</em></a></p>
+</div></details>
+
+<details><summary><svg class="cico"><use href="#i-cal"/></svg>Programar uma viagem</summary><div class="body">
+<p>O carro se prepara sozinho antes da hora de sair.</p>
+<table>
+<tr><td>Tempo de viagem</td><td>É a <b>hora da partida</b>, não a duração do trajeto.</td></tr>
+<tr><td>Manutenção da temperatura da bateria</td><td>Deixa a bateria na temperatura ideal. Faz diferença em frio ou calor extremos.</td></tr>
+<tr><td>Modo Conforto do cockpit</td><td>Liga o ar antes de você entrar.</td></tr>
+<tr><td>Ciclo</td><td>“Único” vale para uma vez. Toque para ver as opções de repetição.</td></tr>
+</table>
+<ol class="passos">
+<li>Escolha a hora em <b>Tempo de viagem</b>.</li>
+<li>Ligue <b>ao menos uma</b> das duas chaves. Com as duas desligadas, o botão Programar aparece apagado.</li>
+<li>Toque em <b>Programar</b>.</li>
+</ol>
+<p class="nota">Deixe o carro na tomada: assim ele usa a energia da rede. Fora dela, gasta a própria bateria.</p>
+<p class="mrefs"><a class="mref" data-p="218">Manual&nbsp;·&nbsp;p.&nbsp;218<em> · Agendar uma viagem</em></a></p>
+</div></details>
+
+<details><summary><svg class="cico"><use href="#i-shield"/></svg>Status do carro</summary><div class="body">
+<p>O selo no topo resume tudo: <b>Normal</b> quer dizer que nada pede atenção. Toque nele para abrir a lista. O <b class="c-green">visto verde</b> indica item em ordem:</p>
+<div class="icongrid">
+<div class="it"><svg class="c-blue"><use href="#i-lock"/></svg><div><b>Travar<i class="dot o"></i></b><span>Portas trancadas.</span></div></div>
+<div class="it"><svg class="c-blue"><use href="#i-door"/></svg><div><b>Porta<i class="dot o"></i></b><span>Todas fechadas.</span></div></div>
+<div class="it"><svg class="c-blue"><use href="#i-window"/></svg><div><b>Janela<i class="dot o"></i></b><span>Vidros fechados.</span></div></div>
+<div class="it"><svg class="c-blue"><use href="#i-shade"/></svg><div><b>Cortina solar<i class="dot o"></i></b><span>Persiana do teto fechada.</span></div></div>
+<div class="it"><svg class="c-blue"><use href="#i-roof"/></svg><div><b>Teto solar<i class="dot o"></i></b><span>Vidro do teto fechado.</span></div></div>
+<div class="it"><svg class="c-blue"><use href="#i-boot"/></svg><div><b>Porta-malas<i class="dot o"></i></b><span>Tampa fechada.</span></div></div>
+<div class="it"><svg class="c-blue"><use href="#i-hood"/></svg><div><b>Capô<i class="dot o"></i></b><span>Capô fechado.</span></div></div>
+<div class="it"><svg class="c-blue"><use href="#i-tire"/></svg><div><b>Pressão do pneu<i class="dot o"></i></b><span>Sem alerta de pressão.</span></div></div>
+</div>
+<p><b>Cartões com números:</b></p>
+<table>
+<tr><td>Quilometragem total</td><td>O hodômetro do carro. Bom para acompanhar a revisão.</td></tr>
+<tr><td>Consumo médio de energia</td><td>Só a parte <b>elétrica</b>, em kWh a cada 100 km. No híbrido fica baixo quando a gasolina faz parte do trabalho.</td></tr>
+<tr><td>Autonomia</td><td>Separada em combustível e bateria.</td></tr>
+<tr><td>Restante</td><td>Litros no tanque (cabem 60 L) e porcentagem da bateria.</td></tr>
+</table>
+</div></details>
+
+<details><summary><svg class="cico"><use href="#i-tire"/></svg>Ler a pressão dos pneus no app</summary><div class="body">
+<p>O desenho mostra o carro visto de cima, com a <b>frente para o alto</b>. À esquerda fica o lado do motorista. <b>1 bar = 100 kPa.</b></p>
+<table>
+<tr><th>Situação</th><th>Referência do manual, pneu frio</th></tr>
+<tr><td>Meia carga</td><td><b>2,5 bar</b> (250 kPa · 36 psi)</td></tr>
+<tr><td>Carro cheio</td><td><b>2,8 bar</b> (280 kPa · 41 psi)</td></tr>
+</table>
+<div class="aviso w"><span class="i">!</span><span><b>“Normal” não quer dizer calibrado.</b> O selo só avisa que não há alerta. Compare os números com a tabela, sempre com os <b>pneus frios</b>: depois de rodar, a pressão sobe.</span></div>
+<p class="mrefs"><a class="mref" data-p="130">Manual&nbsp;·&nbsp;p.&nbsp;130<em> · Monitoramento de pressão</em></a><a class="mref" data-p="277">Manual&nbsp;·&nbsp;p.&nbsp;277<em> · Pressões de referência</em></a></p>
+</div></details>
+
+</div>
+
+<p class="sub-head">No dia a dia</p>
+<div class="grupo">
+
+<details><summary><svg class="cico"><use href="#i-snow"/></svg>Entrar no carro já fresco</summary><div class="body">
+<ol class="passos">
+<li>Uns minutos antes de sair, abra <b>Ambiente</b> e toque em <b>Resfriamento rápido</b>.</li>
+<li>Espere o <b>Interior</b> baixar.</li>
+<li>Todo dia no mesmo horário? Use <b>Programar uma viagem</b> com o <b>Modo Conforto do cockpit</b>.</li>
+</ol>
+</div></details>
+
+<details><summary><svg class="cico"><use href="#i-lock"/></svg>“Será que eu tranquei o carro?”</summary><div class="body">
+<ol class="passos">
+<li>Abra <b>Status do carro</b> e toque em <b>Normal</b>.</li>
+<li>Veja se <b>Travar</b>, <b>Janela</b> e <b>Teto solar</b> estão com o visto verde.</li>
+<li>Volte e confira o horário em <b>Atualizado em</b>. Se for antigo, o dado também é.</li>
+<li>Na dúvida, toque no <b>cadeado</b> e confira de novo.</li>
+</ol>
+</div></details>
+
+<details><summary>O app não responde — o que verificar</summary><div class="body">
+<ul class="pts">
+<li><b>Sinal:</b> o carro precisa de 4G. No subsolo, tente de novo quando ele estiver na rua.</li>
+<li><b>Horário:</b> “Atualizado em” parado há horas indica que o carro não se comunicou.</li>
+<li><b>Porta aberta:</b> pela chave, o carro não trava se alguma porta estiver aberta. Com o app, espere o mesmo.</li>
+<li><b>Plano de dados:</b> a Geely inclui <b>2 anos de 4G, com até 2 GB por mês</b>. Depois disso, pode haver cobrança.</li>
+</ul>
+<p class="nota">As funções mudam conforme a versão do carro e do app. Se um ícone fizer algo diferente do descrito aqui, vale o que a tela mostrar.</p>
+</div></details>
+
+</div>
+</section>
+
+<!-- ========== COMANDOS DE VOZ ========== -->
 <section class="mod" id="s12">
-<div class="sec-head"><span class="num">Seção 12</span><h2>Comandos de voz "Olá, Geely"</h2>
+<div class="sec-head"><span class="num">Seção 13</span><h2>Comandos de voz "Olá, Geely"</h2>
 <p>Ative dizendo <b>"Olá, Geely"</b> ou pelo botão de voz no volante — e fale naturalmente.</p>
 <span class="contador">Catálogo deste guia: <b id="totalCmd">…</b> frases de exemplo</span>
 </div>
@@ -1634,7 +1855,7 @@ summary .qtd{font-size:12px; color:var(--sec); font-weight:500;}
 <li>Feche o porta-malas</li>
 <li>Trave o porta-malas</li>
 </ul>
-<p class="nota">Por segurança, comandos de abertura funcionam com o carro parado. As mesmas funções existem no app Geely, remotamente.</p>
+<p class="nota">Por segurança, comandos de abertura funcionam com o carro parado. Várias dessas funções também existem no app My Geely (Seção 12).</p>
 </div></details>
 
 <details><summary>Retrovisores e volante<span class="badge r">RELATADO</span></summary><div class="body">
@@ -1906,7 +2127,7 @@ summary .qtd{font-size:12px; color:var(--sec); font-weight:500;}
 
 <!-- ========== 13 ========== -->
 <section class="mod" id="s13">
-<div class="sec-head"><span class="num">Seção 13</span><h2>Ar-condicionado</h2></div>
+<div class="sec-head"><span class="num">Seção 14</span><h2>Ar-condicionado</h2></div>
 <figure class="sbanner"><img src="https://www.datocms-assets.com/185491/1766546091-interior-premium-materials.jpg?auto=format&w=900" alt="" loading="lazy" onerror="this.style.display='none'"><figcaption>Interior</figcaption></figure>
 <div class="grupo">
 
@@ -1986,7 +2207,7 @@ summary .qtd{font-size:12px; color:var(--sec); font-weight:500;}
 
 <!-- ========== 14 ========== -->
 <section class="mod" id="s14">
-<div class="sec-head"><span class="num">Seção 14</span><h2>Recarga elétrica</h2></div>
+<div class="sec-head"><span class="num">Seção 15</span><h2>Recarga elétrica</h2></div>
 <figure class="sbanner"><img src="https://www.datocms-assets.com/185491/1766546687-experience-v2l-and-v2v.jpg?auto=format&w=900" alt="" loading="lazy" onerror="this.style.display='none'"><figcaption>Energia · V2L</figcaption></figure>
 <div class="grupo">
 
@@ -2068,7 +2289,7 @@ summary .qtd{font-size:12px; color:var(--sec); font-weight:500;}
 
 <!-- ========== 15 ========== -->
 <section class="mod" id="s15">
-<div class="sec-head"><span class="num">Seção 15</span><h2>Abastecer gasolina</h2></div>
+<div class="sec-head"><span class="num">Seção 16</span><h2>Abastecer gasolina</h2></div>
 <div class="grupo">
 
 <details><summary><svg class="cico"><use href="#i-fuel"/></svg>Passo a passo do abastecimento</summary><div class="body">
@@ -2091,7 +2312,7 @@ summary .qtd{font-size:12px; color:var(--sec); font-weight:500;}
 
 <!-- ========== 16 ========== -->
 <section class="mod" id="s16">
-<div class="sec-head"><span class="num">Seção 16</span><h2>Emergências e estepe</h2></div>
+<div class="sec-head"><span class="num">Seção 17</span><h2>Emergências e estepe</h2></div>
 <div class="grupo">
 
 <details><summary><svg class="cico"><use href="#i-sos"/></svg>Botão SOS</summary><div class="body">
@@ -2209,7 +2430,7 @@ summary .qtd{font-size:12px; color:var(--sec); font-weight:500;}
 
 <!-- ========== 17M · MANUTENÇÃO ========== -->
 <section class="mod" id="s17m">
-<div class="sec-head"><span class="num">Seção 17</span><h2>Manutenção e cuidados</h2>
+<div class="sec-head"><span class="num">Seção 18</span><h2>Manutenção e cuidados</h2>
 <p>O básico que o dono consegue verificar sozinho — com a página exata do manual.</p></div>
 <div class="grupo">
 
@@ -2257,7 +2478,7 @@ summary .qtd{font-size:12px; color:var(--sec); font-weight:500;}
 <ul class="pts">
 <li>É <b>isenta de manutenção</b>, mas evite descarga completa e desuso prolongado.</li>
 <li>Tentativas de partida: no máximo <b>5 segundos</b> cada, com intervalo de 10–15 s.</li>
-<li>Bateria fraca? Carregue-a fora do veículo ou use a partida auxiliar (Seção 16).</li>
+<li>Bateria fraca? Carregue-a fora do veículo ou use a partida auxiliar (Seção 17).</li>
 </ul>
 <p class="mrefs"><a class="mref" data-p="229">Manual&nbsp;·&nbsp;p.&nbsp;229<em> · Manutenção de baterias de baixa tensão</em></a></p>
 </div></details>
@@ -2295,7 +2516,7 @@ summary .qtd{font-size:12px; color:var(--sec); font-weight:500;}
 
 <!-- ========== 17 ========== -->
 <section class="mod" id="s17">
-<div class="sec-head"><span class="num">Seção 18</span><h2>Testes de segurança</h2>
+<div class="sec-head"><span class="num">Seção 19</span><h2>Testes de segurança</h2>
 <p>Resultados independentes de colisão — Euro NCAP e ANCAP.</p></div>
 <figure class="sbanner"><img src="https://www.datocms-assets.com/185491/1766560507-driving-safety-euro-ncap-five-star-rating.png?auto=format&w=900" alt="" loading="lazy" onerror="this.style.display='none'"><figcaption>Euro NCAP ★★★★★</figcaption></figure>
 <div class="grupo">
@@ -2370,7 +2591,7 @@ summary .qtd{font-size:12px; color:var(--sec); font-weight:500;}
 
 <!-- ========== 18 ========== -->
 <section class="mod" id="s18">
-<div class="sec-head"><span class="num">Seção 19</span><h2>Ficha rápida — versão Max</h2></div>
+<div class="sec-head"><span class="num">Seção 20</span><h2>Ficha rápida — versão Max</h2></div>
 <figure class="sbanner"><img src="https://www.datocms-assets.com/185491/1766543784-exterior-dynamic-rear-design.jpg?auto=format&w=900" alt="" loading="lazy" onerror="this.style.display='none'"><figcaption>Exterior</figcaption></figure>
 <div class="grupo">
 
@@ -2404,6 +2625,14 @@ summary .qtd{font-size:12px; color:var(--sec); font-weight:500;}
 </section>
 
 <footer>
+<div class="fontes">
+<h3>Fontes consultadas</h3>
+<p>GEELY. <b>My Geely</b>: aplicativo para iPhone. [S. l.], 2026. Telas consultadas em: 28 dez. 2026.</p>
+<p>GEELY BRASIL. <b>Manual do proprietário Geely EX5 EM-i</b>. [S. l.]: Geely, dez. 2025. 278 p. Disponível em: <a href="https://static.autoforce.com/plugins/files/clientes/geely-brasil/produtos/ws/manual-do-propriet%C3%A1rio-geely-ex5-em-i.pdf" target="_blank" rel="noopener">static.autoforce.com</a>. Acesso em: 28 dez. 2026.</p>
+<p>GEELY BRASIL. <b>Serviços conectados</b>. [S. l.], [2026]. Disponível em: <a href="https://www.geelybrasil.com.br/sagageely/servicos-conectados" target="_blank" rel="noopener">https://www.geelybrasil.com.br/sagageely/servicos-conectados</a>. Acesso em: 28 dez. 2026.</p>
+<p>NITAYBZ. <b>Geely Global API reference</b>. GitHub, 2026. Projeto independente. Disponível em: <a href="https://github.com/nitaybz/geely-global-ha" target="_blank" rel="noopener">https://github.com/nitaybz/geely-global-ha</a>. Acesso em: 28 dez. 2026.</p>
+<p>YOSSIKON. <b>Geely Connect</b>. GitHub, 2026. Projeto independente. Disponível em: <a href="https://github.com/YossiKon/geely-connect" target="_blank" rel="noopener">https://github.com/YossiKon/geely-connect</a>. Acesso em: 28 dez. 2026.</p>
+</div>
 Guia não oficial, elaborado a partir do Manual do Proprietário Geely EX5 EM-i (edição dez/2025),
 da ficha de especificações, de comunicados e da série oficial de vídeos Geely Brasil,
 além de reviews independentes.<br><br>
